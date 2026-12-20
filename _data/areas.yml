@@ -1,0 +1,39 @@
+# ============================================================
+# Localities where The Pinnacle Pane has installed Supreme Griham
+# uPVC windows and doors. Used on the area pages and gallery captions.
+# Add a new locality here after a completed job.
+# ============================================================
+localities:
+  - name: Vatika City
+    sector: Sector 49
+    city: Gurugram
+  - name: Orchid Petals
+    sector: Sector 49
+    city: Gurugram
+  - name: Sispal Vihar
+    sector: Sector 49
+    city: Gurugram
+  - name: Vipul Green
+    sector: Sector 49
+    city: Gurugram
+  - name: Eldeco Mansionz
+    sector: Sector 49
+    city: Gurugram
+  - name: Gurgaon One Apartments
+    sector: Sector 22A
+    city: Gurugram
+  - name: Experion The Heartsong
+    sector: Sector 108
+    city: Gurugram
+  - name: Belvedere Towers
+    sector: Cyber City
+    city: Gurugram
+  - name: Sector 43
+    sector: Sector 43
+    city: Gurugram
+  - name: Sector 52
+    sector: Sector 52
+    city: Gurugram
+  - name: DLF Phase 3
+    sector: DLF Phase 3
+    city: Gurugram

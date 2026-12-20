@@ -1,0 +1,44 @@
+{% assign s = site.data.site %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": {{ s.business_name | jsonify }},
+  "description": "Authorised Supreme Griham channel partner offering premium uPVC doors and windows in Gurugram and Delhi NCR.",
+  "url": "{{ site.url }}/",
+  "logo": "{{ site.url }}/logo.png",
+  "image": "{{ site.url }}{{ site.image }}",
+  "telephone": "+{{ s.phone_e164 }}",
+  "email": {{ s.email | jsonify }},
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "{{ s.address.line1 }}, {{ s.address.line2 }}",
+    "addressLocality": {{ s.address.city | jsonify }},
+    "addressRegion": {{ s.address.region | jsonify }},
+    "postalCode": {{ s.address.postcode | jsonify }},
+    "addressCountry": {{ s.address.country | jsonify }}
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": {{ s.geo.lat }},
+    "longitude": {{ s.geo.lng }}
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens": "09:00",
+      "closes": "19:00"
+    }
+  ],
+  "areaServed": {{ s.areas_served | jsonify }},
+  "priceRange": "₹₹",
+  "brand": { "@type": "Brand", "name": "Supreme Griham" },
+  "sameAs": [
+    "https://wa.me/{{ s.phone_e164 }}"{% if s.youtube_url != "" %},
+    {{ s.youtube_url | jsonify }}{% endif %}{% if s.facebook_url != "" %},
+    {{ s.facebook_url | jsonify }}{% endif %}{% if s.instagram_url != "" %},
+    {{ s.instagram_url | jsonify }}{% endif %}
+  ]
+}
+</script>

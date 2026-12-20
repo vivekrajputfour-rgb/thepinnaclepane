@@ -1,0 +1,34 @@
+---
+layout: default
+permalink: /gallery/
+title: "uPVC Windows & Doors Gallery — Gurugram"
+description: "Photos of Supreme Griham uPVC windows and doors supplied and installed by The Pinnacle Pane across Gurugram & Delhi NCR. Sliding, casement, French, bifold and more."
+heading: "Gallery"
+---
+<header class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span>›</span> <span class="current">Gallery</span></nav>
+    <h1>Our uPVC windows &amp; doors</h1>
+    <p class="page-hero-sub">A look at the Supreme Griham uPVC windows and doors we supply and install across Gurugram and Delhi NCR. Tap any photo to enlarge.</p>
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="gallery-filters" style="text-align:center;margin-bottom:32px;">
+      <button class="gallery-filter-btn active" onclick="filterGallery('all', this)">All</button>
+      <button class="gallery-filter-btn" onclick="filterGallery('windows', this)">Windows</button>
+      <button class="gallery-filter-btn" onclick="filterGallery('doors', this)">Doors</button>
+    </div>
+    <div class="gallery-grid">
+      {% for g in site.data.gallery %}
+      <div class="gallery-item" data-cat="{{ g.cat }}" data-index="{{ forloop.index0 }}" onclick="openGalleryLightbox({{ forloop.index0 }})">
+        <img src="{{ '/assets/gallery/' | append: g.file | relative_url }}" alt="{{ g.alt }}" loading="lazy" />
+        <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include cta-band.html title="Like what you see?" text="Book a free home visit and we'll recommend the right windows and doors for your home." %}

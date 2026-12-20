@@ -1,0 +1,55 @@
+---
+layout: default
+permalink: /areas/gurugram/
+title: "uPVC Windows & Doors in Gurugram — The Pinnacle Pane"
+description: "Supreme Griham uPVC windows and doors in Gurugram. The Pinnacle Pane has installed in Sector 49, Sector 43, Sector 52, DLF Phase 3, Cyber City and more. Free home visit."
+heading: "uPVC Windows & Doors in Gurugram"
+---
+{% assign s = site.data.site %}
+<header class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span>›</span> <span class="current">Gurugram</span></nav>
+    <h1>uPVC Windows &amp; Doors in Gurugram</h1>
+    <p class="page-hero-sub">Your local, authorised Supreme Griham channel partner — with completed installations across Gurugram, from Sector 49 to Cyber City. Free home visit and 20-year warranty.</p>
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container container-narrow page-content">
+    <p>The Pinnacle Pane supplies and installs genuine <strong>Supreme Griham uPVC windows and doors</strong> across <strong>Gurugram (Gurgaon)</strong>. We handle everything from a single window to a full home or project — with a free home visit, precise measurement, expert fitting and a 20-year profile warranty. We also serve Delhi, Faridabad and Noida.</p>
+    <p>uPVC is a great fit for Gurugram homes: it seals out <strong>construction dust and road noise</strong> far better than aluminium, keeps the heat of a west-facing flat down with double glazing, and never rusts or needs painting.</p>
+  </div>
+</section>
+
+<section class="section-pad-sm section-cream">
+  <div class="container">
+    <div class="section-head"><div class="section-kicker">Completed projects</div><h2 class="section-title">Where we've installed in Gurugram</h2></div>
+    <div class="area-grid">
+      {% for l in site.data.areas.localities %}
+      <div class="area-chip"><strong>{{ l.name }}</strong><span>{{ l.sector }}{% if l.sector != l.city %}, {{ l.city }}{% endif %}</span></div>
+      {% endfor %}
+    </div>
+    <p style="text-align:center;margin-top:28px;"><a href="{{ '/areas/sector-49-gurugram/' | relative_url }}" class="btn btn-outline">See our Sector 49 projects →</a></p>
+  </div>
+</section>
+
+<section class="section-pad-sm">
+  <div class="container container-narrow page-content">
+    <h2>What we install across Gurugram</h2>
+    <ul>
+      <li><a href="{{ '/upvc-windows/' | relative_url }}">uPVC windows</a> — sliding, casement, tilt & turn and fixed</li>
+      <li><a href="{{ '/upvc-doors/' | relative_url }}">uPVC doors</a> — sliding, casement, bifold and French</li>
+      <li><a href="{{ '/features/decoshield/' | relative_url }}">DecoShield</a> wood-finish profiles and <a href="{{ '/features/glass-options/' | relative_url }}">glass options</a></li>
+    </ul>
+    <p>See indicative <a href="{{ '/upvc-windows-price-gurgaon/' | relative_url }}">prices for Gurgaon</a> or <a href="{{ '/estimate/' | relative_url }}">get a quick estimate</a>.</p>
+  </div>
+</section>
+
+<section class="section-pad" id="enquire">
+  <div class="container container-narrow">
+    <div class="section-head"><div class="section-kicker">Free home visit</div><h2 class="section-title">Get a quote in Gurugram</h2></div>
+    {% include enquiry-form.html heading="Book your free home visit" %}
+  </div>
+</section>
+
+{% include cta-band.html %}

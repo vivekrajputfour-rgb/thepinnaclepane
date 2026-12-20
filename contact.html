@@ -1,0 +1,56 @@
+---
+layout: default
+permalink: /contact/
+title: "Contact The Pinnacle Pane — Free Home Visit"
+description: "Contact The Pinnacle Pane for Supreme Griham uPVC windows and doors in Gurugram & Delhi NCR. Call +91 92682 42050, WhatsApp us, or book a free home visit."
+heading: "Contact Us"
+---
+{% assign s = site.data.site %}
+<header class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span>›</span> <span class="current">Contact</span></nav>
+    <h1>Book a free home visit</h1>
+    <p class="page-hero-sub">Tell us what you need and we'll measure, advise and send a written quote — free, with no obligation. We respond within 2 hours during business hours.</p>
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📞</div>
+          <div><div class="contact-detail-label">Call or WhatsApp</div>
+            <div class="contact-detail-value"><a href="tel:+{{ s.phone_e164 }}">{{ s.phone_display }}</a><br/>
+            <a href="https://wa.me/{{ s.phone_e164 }}" target="_blank" rel="noopener" style="color:var(--gold-dark);">💬 Chat on WhatsApp</a></div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">✉</div>
+          <div><div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value"><a href="mailto:{{ s.email }}">{{ s.email }}</a></div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">📍</div>
+          <div><div class="contact-detail-label">Showroom / Office</div>
+            <div class="contact-detail-value">{{ s.address.line1 }}, {{ s.address.line2 }},<br/>{{ s.address.city }}, {{ s.address.region }} — {{ s.address.postcode }}</div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🕐</div>
+          <div><div class="contact-detail-label">Business Hours</div>
+            <div class="contact-detail-value">{{ s.hours_long }}</div></div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-detail-icon">🗺</div>
+          <div><div class="contact-detail-label">Areas we serve</div>
+            <div class="contact-detail-value">Gurugram, Delhi, Faridabad &amp; Noida. <a href="{{ '/areas/gurugram/' | relative_url }}" style="color:var(--gold-dark);">See our project areas →</a></div></div>
+        </div>
+        <div class="map-wrap">
+          <iframe src="{{ s.map_embed }}" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="The Pinnacle Pane — {{ s.address.line1 }} {{ s.address.city }}"></iframe>
+        </div>
+      </div>
+      <div>
+        {% include enquiry-form.html heading="Send us a message" %}
+      </div>
+    </div>
+  </div>
+</section>

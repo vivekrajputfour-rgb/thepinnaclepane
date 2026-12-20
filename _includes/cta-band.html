@@ -1,0 +1,12 @@
+{% assign s = site.data.site %}
+<section class="cta-band">
+  <div class="container">
+    <h2>{% if include.title %}{{ include.title }}{% else %}Ready for a free home visit &amp; quote?{% endif %}</h2>
+    <p>{% if include.text %}{{ include.text }}{% else %}Free measurement, expert advice and a written quote — with no obligation. We respond within 2 hours.{% endif %}</p>
+    <div class="cta-band-buttons">
+      <a href="https://wa.me/{{ s.phone_e164 }}?text=Hi%2C%20I%27d%20like%20a%20free%20home%20visit%20and%20quote%20for%20uPVC%20doors%20and%20windows." target="_blank" rel="noopener" class="btn btn-gold">💬 WhatsApp Us</a>
+      <a href="tel:+{{ s.phone_e164 }}" class="btn btn-outline-light">📞 {{ s.phone_display }}</a>
+      <a href="{{ '/estimate/' | relative_url }}" class="btn btn-outline-light">Get a Price Estimate</a>
+    </div>
+  </div>
+</section>

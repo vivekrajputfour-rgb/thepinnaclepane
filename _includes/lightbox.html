@@ -1,0 +1,10 @@
+<!-- LIGHTBOX OVERLAY — image zoom viewer -->
+<div class="lightbox-overlay" id="lightboxOverlay" onclick="closeLightboxOnBg(event)">
+  <div class="lightbox-inner">
+    <div class="lightbox-close" onclick="closeLightbox()">✕</div>
+    <div class="lightbox-nav lightbox-prev" onclick="lightboxNav(-1)">‹</div>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-nav lightbox-next" onclick="lightboxNav(1)">›</div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>

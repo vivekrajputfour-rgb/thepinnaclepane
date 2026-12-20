@@ -1,0 +1,41 @@
+# ============================================================
+# Products shown in the nav dropdowns, product grid and footer.
+# Each product also becomes a page under _products/<slug>.md
+# ============================================================
+windows:
+  - slug: sliding
+    label: Sliding Windows
+    image: /assets/gallery/sliding-window-living.jpg
+  - slug: casement
+    label: Casement Windows
+    image: /assets/gallery/casement-window-classic.jpg
+  - slug: tilt-and-turn
+    label: Tilt & Turn Windows
+    image: /assets/gallery/casement-window-living.jpg
+  - slug: fixed
+    label: Fixed / Picture Windows
+    image: /assets/gallery/casement-bay-window.jpg
+
+doors:
+  - slug: sliding
+    label: Sliding Doors
+    image: /assets/gallery/sliding-door-living-wood.jpg
+  - slug: casement
+    label: Casement Doors
+    image: /assets/gallery/entrance-door-exterior.jpg
+  - slug: slide-and-fold
+    label: Slide & Fold Doors
+    image: /assets/gallery/bifold-door-patio.jpg
+  - slug: french
+    label: French Doors
+    image: /assets/gallery/french-door-living.jpg
+
+features:
+  - slug: decoshield
+    label: DecoShield Wood Finishes
+  - slug: gold-line
+    label: Gold Line Premium
+  - slug: smart-lock
+    label: Smart Lock & Automation
+  - slug: glass-options
+    label: Glass Options

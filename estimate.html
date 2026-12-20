@@ -1,0 +1,182 @@
+---
+layout: default
+permalink: /estimate/
+title: "uPVC Window & Door Price Estimate Calculator"
+description: "Estimate the cost of Supreme Griham uPVC windows and doors in Gurugram & Delhi NCR. Enter your sizes and get an instant price range. Free, no obligation."
+heading: "Price Estimate Calculator"
+---
+{% assign s = site.data.site %}
+{% assign pr = s.pricing %}
+<header class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span>›</span> <span class="current">Price Estimate</span></nav>
+    <h1>uPVC price estimate calculator</h1>
+    <p class="page-hero-sub">Enter your window and door sizes for an instant price range. It's indicative only — your exact price comes free after a site visit.</p>
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container calc-wrap">
+
+    <!-- Step 1: contact gate -->
+    <div class="calc-gate" id="calcGate">
+      <h2 class="section-title" style="font-size:28px;margin-bottom:6px;">First, who's this estimate for?</h2>
+      <p style="color:var(--text-light);margin-bottom:18px;">We'll text your estimate and a free visit slot. No spam, ever.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="cname">Your Name *</label>
+          <input class="form-input" type="text" id="cname" placeholder="Rahul Sharma" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cphone">Phone / WhatsApp *</label>
+          <input class="form-input" type="tel" id="cphone" placeholder="+91 98765 43210" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="clocation">Location (optional)</label>
+        <input class="form-input" type="text" id="clocation" placeholder="e.g. Sector 49, Gurugram" />
+      </div>
+      <div class="form-hp" aria-hidden="true"><label for="cwebsite">Website</label><input type="text" id="cwebsite" tabindex="-1" autocomplete="off" /></div>
+      <button class="form-submit" onclick="calcStart()">Start my estimate →</button>
+      <div class="form-note">By continuing you agree to our <a href="{{ '/privacy/' | relative_url }}">privacy policy</a>.</div>
+    </div>
+
+    <!-- Step 2: calculator (hidden until gate passed) -->
+    <div id="calcMain" style="display:none;">
+      <div class="calc-note">{{ pr.disclaimer }}</div>
+
+      <div class="calc-rows" id="calcRows"></div>
+      <button class="calc-add" onclick="calcAddRow()">+ Add another window / door</button>
+
+      <div style="margin-top:20px;">
+        <button class="form-submit" onclick="calcEstimate()">Calculate estimate</button>
+      </div>
+
+      <!-- Retail result -->
+      <div class="calc-result" id="calcResult" style="display:none;">
+        <small>Estimated range for your <span id="calcCount">0</span> item(s)</small>
+        <div class="calc-range" id="calcRange">—</div>
+        <small>Indicative only · GST &amp; installation included · confirmed after a free site visit</small>
+        <div style="margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="calcSend()">💬 Send this estimate on WhatsApp</button>
+          <a class="btn btn-outline-light" href="tel:+{{ s.phone_e164 }}">📞 Call {{ s.phone_display }}</a>
+        </div>
+        <div id="calcSent" style="display:none;margin-top:14px;color:var(--gold-light);">✅ Sent! We'll be in touch within 2 hours.</div>
+      </div>
+
+      <!-- Bulk / project message -->
+      <div class="calc-bulk" id="calcBulk" style="display:none;">
+        <h3>Looks like a project order 🏗</h3>
+        <p style="color:var(--text-mid);line-height:1.7;">For <strong>{{ pr.bulk_threshold_units }} or more</strong> windows and doors, or a whole-home / builder project, we give you <strong>special project pricing</strong> (usually lower than retail) instead of a calculator estimate. Share your requirement and our team will prepare a project quote.</p>
+        <div style="margin-top:16px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="calcSendBulk()">💬 Get project pricing on WhatsApp</button>
+          <a class="btn btn-dark" href="{{ '/contact/' | relative_url }}">Fill the enquiry form</a>
+        </div>
+        <div id="calcBulkSent" style="display:none;margin-top:14px;color:var(--gold-dark);">✅ Sent! Our team will prepare your project quote.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  var TPP_PRICE = { low: {{ pr.retail_low }}, high: {{ pr.retail_high }}, bulk: {{ pr.bulk_threshold_units }} };
+  var TPP_PRODUCTS = [
+    {% for p in site.data.products.windows %}"{{ p.label }}",{% endfor %}
+    {% for p in site.data.products.doors %}"{{ p.label }}",{% endfor %}
+    "Smart Lock Door","Other / Not sure"
+  ];
+  var calcLead = null;
+
+  function calcStart() {
+    var name = document.getElementById('cname').value.trim();
+    var phone = document.getElementById('cphone').value.trim();
+    if (!name || phone.replace(/\D/g,'').length < 10) { alert('Please enter your name and a valid phone number so we can send your estimate.'); return; }
+    calcLead = { name: name, phone: phone, location: document.getElementById('clocation').value.trim(), website: document.getElementById('cwebsite').value.trim() };
+    gtag('event', 'calculator_start', {});
+    document.getElementById('calcGate').style.display = 'none';
+    document.getElementById('calcMain').style.display = 'block';
+    if (!document.querySelector('.calc-row')) calcAddRow();
+  }
+
+  function calcAddRow() {
+    var opts = TPP_PRODUCTS.map(function(p){ return '<option>'+p+'</option>'; }).join('');
+    var row = document.createElement('div');
+    row.className = 'calc-row';
+    row.innerHTML =
+      '<div><label>Product</label><select class="calc-product">'+opts+'</select></div>' +
+      '<div><label>Width (ft)</label><input type="number" class="calc-w" min="0" step="0.5" placeholder="5"></div>' +
+      '<div><label>Height (ft)</label><input type="number" class="calc-h" min="0" step="0.5" placeholder="4"></div>' +
+      '<div><label>Qty</label><input type="number" class="calc-q" min="1" step="1" value="1"></div>' +
+      '<button class="calc-remove" title="Remove" onclick="this.parentNode.remove()">✕</button>';
+    document.getElementById('calcRows').appendChild(row);
+  }
+
+  function calcCollect() {
+    var rows = document.querySelectorAll('.calc-row');
+    var items = [], totalQty = 0, areaTotal = 0;
+    rows.forEach(function(r){
+      var prod = r.querySelector('.calc-product').value;
+      var w = parseFloat(r.querySelector('.calc-w').value) || 0;
+      var h = parseFloat(r.querySelector('.calc-h').value) || 0;
+      var q = parseInt(r.querySelector('.calc-q').value, 10) || 0;
+      if (q > 0 && w > 0 && h > 0) {
+        var area = w * h * q;
+        items.push({ prod: prod, w: w, h: h, q: q, area: area });
+        totalQty += q; areaTotal += area;
+      }
+    });
+    return { items: items, totalQty: totalQty, areaTotal: areaTotal };
+  }
+
+  function rupee(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+  function calcEstimate() {
+    var data = calcCollect();
+    document.getElementById('calcResult').style.display = 'none';
+    document.getElementById('calcBulk').style.display = 'none';
+    if (!data.items.length) { alert('Please enter at least one window or door with width, height and quantity.'); return; }
+    if (data.totalQty >= TPP_PRICE.bulk) {
+      gtag('event', 'calculator_bulk', { units: data.totalQty });
+      document.getElementById('calcBulk').style.display = 'block';
+      document.getElementById('calcBulk').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+    var low = data.areaTotal * TPP_PRICE.low;
+    var high = data.areaTotal * TPP_PRICE.high;
+    document.getElementById('calcCount').textContent = data.totalQty;
+    document.getElementById('calcRange').textContent = rupee(low) + ' – ' + rupee(high);
+    document.getElementById('calcResult').style.display = 'block';
+    document.getElementById('calcResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    gtag('event', 'calculator_estimate', { units: data.totalQty, area: Math.round(data.areaTotal) });
+    window._calcData = data;
+  }
+
+  function calcItemsText(data) {
+    return data.items.map(function(i){ return '• ' + i.q + ' × ' + i.prod + ' (' + i.w + 'ft × ' + i.h + 'ft)'; }).join('\n');
+  }
+
+  function calcSend() {
+    var data = window._calcData; if (!data) return;
+    var low = data.areaTotal * TPP_PRICE.low, high = data.areaTotal * TPP_PRICE.high;
+    var msg = calcItemsText(data) + '\nEstimated range: ' + rupee(low) + ' – ' + rupee(high) + ' (indicative)';
+    var lead = Object.assign({}, calcLead, { email: '', product: 'Price estimate', message: msg });
+    saveLead(lead, 'estimate');
+    gtag('event', 'generate_lead', { method: 'calculator', value: Math.round((low+high)/2), currency: 'INR' });
+    document.getElementById('calcSent').style.display = 'block';
+    var text = '🏠 *uPVC Price Estimate — {{ s.business_name }}*\n\n*Name:* ' + calcLead.name + '\n*Phone:* ' + calcLead.phone +
+      (calcLead.location ? '\n*Location:* ' + calcLead.location : '') + '\n\n' + msg + '\n\nPlease confirm with a free site visit.';
+    window.open('https://wa.me/{{ s.phone_e164 }}?text=' + encodeURIComponent(text), '_blank');
+  }
+
+  function calcSendBulk() {
+    var data = calcCollect();
+    var msg = (data.items.length ? calcItemsText(data) + '\n' : '') + 'Total units: ' + data.totalQty + ' (project / bulk order)';
+    var lead = Object.assign({}, calcLead, { email: '', product: 'Bulk / Project Order (10+ units)', message: msg });
+    saveLead(lead, 'calculator_bulk');
+    gtag('event', 'generate_lead', { method: 'calculator_bulk' });
+    document.getElementById('calcBulkSent').style.display = 'block';
+    var text = '🏗 *Project / Bulk Enquiry — {{ s.business_name }}*\n\n*Name:* ' + calcLead.name + '\n*Phone:* ' + calcLead.phone +
+      (calcLead.location ? '\n*Location:* ' + calcLead.location : '') + '\n\n' + msg + '\n\nPlease share project pricing.';
+    window.open('https://wa.me/{{ s.phone_e164 }}?text=' + encodeURIComponent(text), '_blank');
+  }
+</script>
