@@ -1,0 +1,104 @@
+---
+layout: default
+---
+{% assign s = site.data.site %}
+<header class="product-hero">
+  <div class="container">
+    <div class="product-hero-grid">
+      <div class="product-hero-text">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="{{ '/' | relative_url }}">Home</a> <span>›</span>
+          {% if page.category == 'door' %}<a href="{{ '/upvc-doors/' | relative_url }}">uPVC Doors</a>{% else %}<a href="{{ '/upvc-windows/' | relative_url }}">uPVC Windows</a>{% endif %}
+          <span>›</span> <span class="current">{{ page.short_label | default: page.title }}</span>
+        </nav>
+        <h1>{{ page.heading | default: page.title }}</h1>
+        {% if page.subtitle %}<p class="product-hero-sub">{{ page.subtitle }}</p>{% endif %}
+        <div class="product-hero-cta">
+          <a href="#enquire" class="btn btn-gold">Get a Free Quote</a>
+          <a href="{{ '/estimate/' | relative_url }}" class="btn btn-dark">Estimate the Price</a>
+        </div>
+        {% if page.price_from %}<div class="product-price-chip">From {{ s.pricing.currency }}{{ page.price_from }} {{ s.pricing.unit }} · GST included · installation included</div>{% endif %}
+      </div>
+      <div class="product-hero-img">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" loading="eager" width="640" height="480"
+             onclick="openLightbox('{{ page.image | relative_url }}', '{{ page.title | escape }}', 0)" />
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container container-narrow page-content">
+    {{ content }}
+  </div>
+</section>
+
+{% if page.features %}
+<section class="section-pad-sm section-cream">
+  <div class="container">
+    <div class="section-head"><div class="section-kicker">Key features</div><h2 class="section-title">Why choose {{ page.short_label | default: page.title }}</h2></div>
+    <div class="feature-grid">
+      {% for f in page.features %}
+      <div class="feature-card fade-in">
+        <div class="feature-card-icon">{{ f.icon | default: "✓" }}</div>
+        <div class="feature-card-title">{{ f.title }}</div>
+        <div class="feature-card-text">{{ f.text }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if page.specs %}
+<section class="section-pad-sm">
+  <div class="container container-narrow">
+    <div class="section-head"><h2 class="section-title">Specifications</h2></div>
+    <table class="spec-table">
+      <tbody>
+      {% for row in page.specs %}
+        <tr><th>{{ row.label }}</th><td>{{ row.value }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+{% if page.best_for %}
+<section class="section-pad-sm section-cream">
+  <div class="container container-narrow">
+    <div class="section-head"><h2 class="section-title">Best for</h2></div>
+    <ul class="tick-list">
+      {% for b in page.best_for %}<li>{{ b }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+
+<section class="section-pad" id="enquire">
+  <div class="container container-narrow">
+    <div class="section-head"><div class="section-kicker">Free home visit</div><h2 class="section-title">Get a quote for {{ page.short_label | default: page.title }}</h2></div>
+    {% include enquiry-form.html product=page.enquiry_product heading="Request your free quote" %}
+  </div>
+</section>
+
+{% if page.faqs %}
+<section class="section-pad-sm section-cream">
+  <div class="container container-narrow">
+    <div class="section-head"><h2 class="section-title">Frequently asked questions</h2></div>
+    <div class="faq-list">
+      {% for f in page.faqs %}
+      <details class="faq-item"><summary>{{ f.q }}</summary><div class="faq-answer">{{ f.a }}</div></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<script type="application/ld+json">
+{ "@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{% for f in page.faqs %}{ "@type":"Question","name":{{ f.q | jsonify }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | strip_html | jsonify }}} }{% unless forloop.last %},{% endunless %}{% endfor %}
+]}
+</script>
+{% endif %}
+
+{% include cta-band.html %}

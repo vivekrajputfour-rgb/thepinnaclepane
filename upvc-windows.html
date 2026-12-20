@@ -1,0 +1,51 @@
+---
+layout: default
+permalink: /upvc-windows/
+title: "uPVC Windows in Gurugram & Delhi NCR"
+description: "Supreme Griham uPVC windows in Gurugram & Delhi NCR — sliding, casement, tilt & turn and fixed windows. Dust and noise sealing, 20-year warranty, free home visit."
+heading: "uPVC Windows"
+---
+{% assign s = site.data.site %}
+<header class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span>›</span> <span class="current">uPVC Windows</span></nav>
+    <h1>uPVC Windows in Gurugram &amp; Delhi NCR</h1>
+    <p class="page-hero-sub">Supreme Griham uPVC windows seal out dust, noise and heat far better than aluminium — and never rust, rot or need painting. Choose the style that fits each room.</p>
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="prod-cards">
+      {% assign windows = site.products | where: "category", "window" | sort: "price_from" %}
+      {% for p in windows %}
+      <a class="prod-card" href="{{ p.url | relative_url }}">
+        <div class="prod-card-img"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | default: p.title }}" loading="lazy" width="400" height="300" /></div>
+        <div class="prod-card-body">
+          <h3>{{ p.short_label }}</h3>
+          <p>{{ p.subtitle }}</p>
+          <span class="prod-card-link">View details →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-pad-sm section-cream">
+  <div class="container container-narrow page-content">
+    <h2>Which uPVC window should you choose?</h2>
+    <p><strong>Sliding windows</strong> save space and suit balconies and compact flats. <strong>Casement windows</strong> open fully for the most ventilation and the tightest seal. <strong>Tilt &amp; turn windows</strong> give two ways to open and clean easily on high floors. <strong>Fixed / picture windows</strong> frame a view and flood a room with light. Not sure? Our team recommends the right mix on a free home visit.</p>
+    <h2>Why Supreme Griham uPVC?</h2>
+    <ul>
+      <li>Multi-chamber, steel-reinforced frames for strength and insulation</li>
+      <li>Lead-free uPVC that never rusts, rots, warps or needs painting</li>
+      <li>Better dust, noise and heat sealing than aluminium</li>
+      <li>Toughened and double-glazing (DGU) options for safety, sound and heat</li>
+      <li>20-year profile warranty, backed by a national brand and your local team</li>
+    </ul>
+    <p>See indicative pricing in our <a href="{{ '/upvc-windows-price-gurgaon/' | relative_url }}">uPVC window price guide</a>, or <a href="{{ '/estimate/' | relative_url }}">get a quick estimate</a>.</p>
+  </div>
+</section>
+
+{% include cta-band.html %}

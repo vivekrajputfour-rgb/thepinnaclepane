@@ -1,0 +1,61 @@
+{% comment %}
+  Reusable enquiry form.
+  Optional params:
+    include enquiry-form.html product="Sliding Windows"   -> preselects a product
+    include enquiry-form.html heading="Get your free quote"
+{% endcomment %}
+{% assign s = site.data.site %}
+<div class="contact-form-wrap fade-in">
+  {% if include.heading %}<div class="contact-form-title">{{ include.heading }}</div>{% else %}<div class="contact-form-title">Send Us a Message</div>{% endif %}
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label" for="fname">Your Name *</label>
+      <input class="form-input" type="text" id="fname" placeholder="Rahul Sharma" required />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="fphone">Phone / WhatsApp *</label>
+      <input class="form-input" type="tel" id="fphone" placeholder="+91 98765 43210" required />
+    </div>
+  </div>
+  <div class="form-group">
+    <label class="form-label" for="femail">Email Address</label>
+    <input class="form-input" type="email" id="femail" placeholder="rahul@example.com" />
+  </div>
+  <div class="form-group">
+    <label class="form-label" for="flocation">Your Location</label>
+    <input class="form-input" type="text" id="flocation" placeholder="e.g. DLF Phase 3, Gurugram" />
+  </div>
+  <div class="form-group">
+    <label class="form-label" for="fproduct">I'm Interested In</label>
+    <select class="form-select" id="fproduct">
+      <option value=""{% unless include.product %} selected{% endunless %}>Select Product...</option>
+      {% for p in site.data.products.windows %}<option{% if include.product == p.label %} selected{% endif %}>{{ p.label }}</option>{% endfor %}
+      {% for p in site.data.products.doors %}<option{% if include.product == p.label %} selected{% endif %}>{{ p.label }}</option>{% endfor %}
+      <option{% if include.product == "Smart Lock & Automation" %} selected{% endif %}>Smart Lock &amp; Automation</option>
+      <option{% if include.product == "Glass & Accessories" %} selected{% endif %}>Glass &amp; Accessories</option>
+      <option{% if include.product == "Complete Home — Doors & Windows" %} selected{% endif %}>Complete Home — Doors &amp; Windows</option>
+      <option{% if include.product == "Bulk / Project Order (10+ units)" %} selected{% endif %}>Bulk / Project Order (10+ units)</option>
+      <option>Not Sure — Need Consultation</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label class="form-label" for="fmessage">Additional Details</label>
+    <textarea class="form-textarea" id="fmessage" placeholder="Number of windows/doors, apartment or independent house, preferred timeline, any specific requirements..."></textarea>
+  </div>
+  <!-- Spam trap: real visitors never see or fill this -->
+  <div class="form-hp" aria-hidden="true">
+    <label for="fwebsite">Website</label>
+    <input type="text" id="fwebsite" tabindex="-1" autocomplete="off" />
+  </div>
+  <button class="form-submit" onclick="submitToWhatsApp()">Send Enquiry via WhatsApp →</button>
+  <button class="form-submit-alt js-callback-btn" style="display:none;" onclick="requestCallback()">No WhatsApp? Request a Call Back</button>
+  <div class="form-note">
+    Your details go directly to Karan Singh. We respond within 2 hours. See our <a href="{{ '/privacy/' | relative_url }}">privacy policy</a>.
+  </div>
+  <div class="form-success" id="formSuccess">
+    ✅ Redirecting to WhatsApp... If it didn't open, <a href="https://wa.me/{{ s.phone_e164 }}" target="_blank" rel="noopener">click here</a>.
+  </div>
+  <div class="form-success" id="callbackSuccess">
+    ✅ Thank you! Karan will call you back within 2 hours (Mon–Sat, 9 AM – 7 PM).
+  </div>
+</div>

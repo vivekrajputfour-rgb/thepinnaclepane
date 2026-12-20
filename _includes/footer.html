@@ -1,0 +1,79 @@
+{% assign s = site.data.site %}
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;">
+          <div style="width:48px;height:48px;background:linear-gradient(135deg,var(--gold-dark),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;">🏛</div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:20px;font-weight:700;color:var(--gold-light);">THE PINNACLE PANE</div>
+            <div style="font-size:10px;letter-spacing:2px;color:rgba(250,247,240,0.4);text-transform:uppercase;">{{ s.tagline }}</div>
+          </div>
+        </div>
+        <p class="footer-brand-text">
+          Authorised Supreme Griham channel partner serving Gurugram &amp; Delhi NCR. Premium uPVC doors and windows with free home visit, expert installation and {{ s.warranty_years }}-year warranty.
+        </p>
+        <div class="supreme-certified">
+          <img src="{{ '/supreme-logo.png' | relative_url }}" alt="Supreme Griham" style="height:22px;width:auto;object-fit:contain;filter:brightness(1.3);" onerror="this.style.display='none'" />
+          Authorised Supreme Griham Channel Partner
+        </div>
+        <div class="footer-social">
+          <a href="https://wa.me/{{ s.phone_e164 }}" target="_blank" rel="noopener" class="footer-social-link" aria-label="WhatsApp">💬</a>
+          {% if s.youtube_url != "" %}<a href="{{ s.youtube_url }}" target="_blank" rel="noopener" class="footer-social-link" aria-label="YouTube">▶</a>{% endif %}
+          {% if s.facebook_url != "" %}<a href="{{ s.facebook_url }}" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook">f</a>{% endif %}
+          {% if s.instagram_url != "" %}<a href="{{ s.instagram_url }}" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">📷</a>{% endif %}
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Windows</div>
+        <div class="footer-links">
+          <a href="{{ '/upvc-windows/' | relative_url }}">All uPVC Windows</a>
+          {% for p in site.data.products.windows %}<a href="{{ '/upvc-windows/' | append: p.slug | append: '/' | relative_url }}">{{ p.label }}</a>{% endfor %}
+        </div>
+        <div class="footer-col-title" style="margin-top:22px;">Doors</div>
+        <div class="footer-links">
+          <a href="{{ '/upvc-doors/' | relative_url }}">All uPVC Doors</a>
+          {% for p in site.data.products.doors %}<a href="{{ '/upvc-doors/' | append: p.slug | append: '/' | relative_url }}">{{ p.label }}</a>{% endfor %}
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="{{ '/about/' | relative_url }}">About Us</a>
+          <a href="{{ '/upvc-windows-price-gurgaon/' | relative_url }}">Price Guide</a>
+          <a href="{{ '/estimate/' | relative_url }}">Price Estimate</a>
+          <a href="{{ '/gallery/' | relative_url }}">Gallery</a>
+          <a href="{{ '/areas/gurugram/' | relative_url }}">Areas We Serve</a>
+          <a href="{{ '/contact/' | relative_url }}">Contact</a>
+          <a href="{{ s.catalogue_url }}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:500;">📄 Product Catalogue</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-links">
+          <a href="tel:+{{ s.phone_e164 }}">📞 {{ s.phone_display }}</a>
+          <a href="mailto:{{ s.email }}">✉ {{ s.email }}</a>
+          <a href="https://wa.me/{{ s.phone_e164 }}" target="_blank" rel="noopener">💬 WhatsApp</a>
+          <a href="{{ '/contact/' | relative_url }}" style="font-size:12px;line-height:1.6;color:rgba(250,247,240,0.4);">
+            {{ s.address.line1 }},<br/>{{ s.address.line2 }},<br/>{{ s.address.city }} — {{ s.address.postcode }}
+          </a>
+        </div>
+        <div style="margin-top:20px;">
+          <a href="https://wa.me/{{ s.phone_e164 }}?text=Hi%2C%20I%27d%20like%20a%20free%20home%20visit%20for%20uPVC%20doors%20and%20windows." target="_blank" rel="noopener" class="btn btn-gold" style="padding:12px 20px;font-size:11px;width:100%;justify-content:center;">
+            Book Free Home Visit
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="color:rgba(250,247,240,0.35);">
+        © <span id="copyYear">2026</span> {{ s.business_name }}. All rights reserved. | An authorised Supreme Griham channel partner.
+      </div>
+      <div class="footer-bottom-right">
+        <a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a>
+        <a href="{{ '/terms/' | relative_url }}">Terms of Service</a>
+        <a href="https://www.supreme.co.in/griham" target="_blank" rel="noopener">Supreme Griham Official</a>
+      </div>
+    </div>
+  </div>
+</footer>

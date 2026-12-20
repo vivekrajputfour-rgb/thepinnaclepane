@@ -1,0 +1,76 @@
+{% assign s = site.data.site %}
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container">
+    <span>📍 Authorised Supreme Griham Channel Partner — Gurugram &amp; Delhi NCR</span>
+    <div class="top-bar-right">
+      <a href="tel:+{{ s.phone_e164 }}">📞 {{ s.phone_display }}</a>
+      <a href="mailto:{{ s.email }}">✉ {{ s.email }}</a>
+      <span>{{ s.hours_short }}</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="{{ '/' | relative_url }}" class="nav-logo" aria-label="The Pinnacle Pane — home">
+        <img src="{{ '/logo.png' | relative_url }}" alt="The Pinnacle Pane Logo" id="navLogo"
+             onerror="this.style.display='none'; document.getElementById('navLogoText').style.display='flex';" />
+        <div id="navLogoText" class="nav-logo-text" style="display:none; align-items:center; gap:10px;">
+          <div style="width:44px;height:44px;background:linear-gradient(135deg,#8B6914,#C9A84C);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;">🏛</div>
+          <div>
+            <div style="font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--gold-dark);letter-spacing:1px;">THE PINNACLE PANE</div>
+            <div style="font-size:10px;letter-spacing:2px;color:var(--text-light);text-transform:uppercase;">{{ s.tagline }}</div>
+          </div>
+        </div>
+      </a>
+
+      <div class="nav-links">
+        <div class="nav-dd">
+          <a href="{{ '/upvc-windows/' | relative_url }}" class="nav-dd-top">Windows <span class="nav-caret">▾</span></a>
+          <div class="nav-dd-menu">
+            <a href="{{ '/upvc-windows/' | relative_url }}">All uPVC Windows</a>
+            {% for p in site.data.products.windows %}
+            <a href="{{ '/upvc-windows/' | append: p.slug | append: '/' | relative_url }}">{{ p.label }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        <div class="nav-dd">
+          <a href="{{ '/upvc-doors/' | relative_url }}" class="nav-dd-top">Doors <span class="nav-caret">▾</span></a>
+          <div class="nav-dd-menu">
+            <a href="{{ '/upvc-doors/' | relative_url }}">All uPVC Doors</a>
+            {% for p in site.data.products.doors %}
+            <a href="{{ '/upvc-doors/' | append: p.slug | append: '/' | relative_url }}">{{ p.label }}</a>
+            {% endfor %}
+          </div>
+        </div>
+        <a href="{{ '/upvc-windows-price-gurgaon/' | relative_url }}">Price Guide</a>
+        <a href="{{ '/gallery/' | relative_url }}">Gallery</a>
+        <a href="{{ '/areas/gurugram/' | relative_url }}">Areas</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/contact/' | relative_url }}">Contact</a>
+      </div>
+
+      <div class="nav-cta">
+        <a href="{{ '/estimate/' | relative_url }}" class="btn btn-gold" style="padding:10px 20px;font-size:12px;">Get Estimate</a>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="{{ '/' | relative_url }}" onclick="closeMobileMenu()">Home</a>
+    <a href="{{ '/upvc-windows/' | relative_url }}" onclick="closeMobileMenu()">uPVC Windows</a>
+    <a href="{{ '/upvc-doors/' | relative_url }}" onclick="closeMobileMenu()">uPVC Doors</a>
+    <a href="{{ '/estimate/' | relative_url }}" onclick="closeMobileMenu()">Price Estimate</a>
+    <a href="{{ '/upvc-windows-price-gurgaon/' | relative_url }}" onclick="closeMobileMenu()">Price Guide</a>
+    <a href="{{ '/gallery/' | relative_url }}" onclick="closeMobileMenu()">Gallery</a>
+    <a href="{{ '/areas/gurugram/' | relative_url }}" onclick="closeMobileMenu()">Areas We Serve</a>
+    <a href="{{ '/about/' | relative_url }}" onclick="closeMobileMenu()">About</a>
+    <a href="{{ '/contact/' | relative_url }}" onclick="closeMobileMenu()">Contact</a>
+    <a href="https://wa.me/{{ s.phone_e164 }}" target="_blank" rel="noopener" class="btn btn-whatsapp" style="text-align:center;margin-top:8px;">💬 WhatsApp Us</a>
+  </div>
+</nav>

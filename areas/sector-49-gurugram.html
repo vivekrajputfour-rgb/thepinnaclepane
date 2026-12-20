@@ -1,0 +1,44 @@
+---
+layout: default
+permalink: /areas/sector-49-gurugram/
+title: "uPVC Windows & Doors in Sector 49, Gurugram"
+description: "Supreme Griham uPVC windows and doors in Sector 49, Gurugram. The Pinnacle Pane has installed at Vatika City, Orchid Petals, Sispal Vihar, Vipul Green and Eldeco Mansionz."
+heading: "uPVC Windows & Doors in Sector 49, Gurugram"
+---
+{% assign s = site.data.site %}
+<header class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span>›</span> <a href="{{ '/areas/gurugram/' | relative_url }}">Gurugram</a> <span>›</span> <span class="current">Sector 49</span></nav>
+    <h1>uPVC Windows &amp; Doors in Sector 49, Gurugram</h1>
+    <p class="page-hero-sub">A trusted local choice in Sector 49 — we've installed Supreme Griham uPVC windows and doors across the sector's leading societies. Free home visit and 20-year warranty.</p>
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container container-narrow page-content">
+    <p>The Pinnacle Pane is active across <strong>Sector 49, Gurugram</strong>, supplying and fitting genuine <strong>Supreme Griham uPVC windows and doors</strong>. Because we work regularly in the sector's societies, we know the common apartment layouts, opening sizes and society guidelines — which means a smoother, faster installation for you.</p>
+    <h2>Societies we've worked in — Sector 49</h2>
+    <div class="area-grid" style="margin:20px 0;">
+      {% for l in site.data.areas.localities %}{% if l.sector == "Sector 49" %}
+      <div class="area-chip"><strong>{{ l.name }}</strong><span>{{ l.sector }}, {{ l.city }}</span></div>
+      {% endif %}{% endfor %}
+    </div>
+    <p>We also serve nearby Sectors 43, 52 and the wider <a href="{{ '/areas/gurugram/' | relative_url }}">Gurugram area</a>.</p>
+    <h2>Popular choices in Sector 49 apartments</h2>
+    <ul>
+      <li><a href="{{ '/upvc-doors/sliding/' | relative_url }}">Sliding doors</a> for balconies, with double glazing to cut road noise</li>
+      <li><a href="{{ '/upvc-windows/sliding/' | relative_url }}">Sliding windows</a> with 3-track mesh for dust-free ventilation</li>
+      <li><a href="{{ '/upvc-windows/casement/' | relative_url }}">Casement windows</a> for bedrooms needing maximum air and seal</li>
+    </ul>
+    <p>See <a href="{{ '/upvc-windows-price-gurgaon/' | relative_url }}">indicative prices</a> or <a href="{{ '/estimate/' | relative_url }}">estimate your cost</a>.</p>
+  </div>
+</section>
+
+<section class="section-pad-sm section-cream" id="enquire">
+  <div class="container container-narrow">
+    <div class="section-head"><div class="section-kicker">Free home visit</div><h2 class="section-title">Get a quote in Sector 49</h2></div>
+    {% include enquiry-form.html heading="Book your free home visit" %}
+  </div>
+</section>
+
+{% include cta-band.html %}

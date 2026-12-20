@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<header class="page-hero">
+  <div class="container">
+    {% if page.breadcrumb %}
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ '/' | relative_url }}">Home</a>{% for c in page.breadcrumb %} <span>›</span> {% if c.url %}<a href="{{ c.url | relative_url }}">{{ c.name }}</a>{% else %}<span class="current">{{ c.name }}</span>{% endif %}{% endfor %}
+    </nav>
+    {% endif %}
+    <h1>{{ page.heading | default: page.title }}</h1>
+    {% if page.subtitle %}<p class="page-hero-sub">{{ page.subtitle }}</p>{% endif %}
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container container-narrow page-content">
+    {{ content }}
+  </div>
+</section>
+
+{% unless page.hide_cta %}{% include cta-band.html %}{% endunless %}

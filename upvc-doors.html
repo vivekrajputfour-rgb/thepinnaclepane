@@ -1,0 +1,51 @@
+---
+layout: default
+permalink: /upvc-doors/
+title: "uPVC Doors in Gurugram & Delhi NCR"
+description: "Supreme Griham uPVC doors in Gurugram & Delhi NCR — sliding, casement/entrance, slide & fold (bifold) and French doors. Secure, weatherproof, 20-year warranty."
+heading: "uPVC Doors"
+---
+{% assign s = site.data.site %}
+<header class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span>›</span> <span class="current">uPVC Doors</span></nav>
+    <h1>uPVC Doors in Gurugram &amp; Delhi NCR</h1>
+    <p class="page-hero-sub">Supreme Griham uPVC doors are strong, secure and weatherproof — steel-reinforced frames, multi-point locks, and a glass-and-finish choice for every opening.</p>
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="prod-cards">
+      {% assign doors = site.products | where: "category", "door" | sort: "price_from" %}
+      {% for p in doors %}
+      <a class="prod-card" href="{{ p.url | relative_url }}">
+        <div class="prod-card-img"><img src="{{ p.image | relative_url }}" alt="{{ p.image_alt | default: p.title }}" loading="lazy" width="400" height="300" /></div>
+        <div class="prod-card-body">
+          <h3>{{ p.short_label }}</h3>
+          <p>{{ p.subtitle }}</p>
+          <span class="prod-card-link">View details →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-pad-sm section-cream">
+  <div class="container container-narrow page-content">
+    <h2>Which uPVC door should you choose?</h2>
+    <p><strong>Sliding doors</strong> bring in light and views and save space on balconies and patios. <strong>Casement / entrance doors</strong> are strong, secure hinged doors for main and utility entries. <strong>Slide &amp; fold (bifold) doors</strong> open a whole wall to the outdoors. <strong>French doors</strong> add a classic, elegant twin-leaf opening. We recommend the right door on a free home visit.</p>
+    <h2>Secure and built to last</h2>
+    <ul>
+      <li>Steel-reinforced uPVC sections with multi-point locking</li>
+      <li>Optional smart locks for keyless entry</li>
+      <li>Toughened, frosted or double glazing — or solid panels</li>
+      <li>Never rusts like metal or rots and swells like wood</li>
+      <li>20-year profile warranty</li>
+    </ul>
+    <p><a href="{{ '/estimate/' | relative_url }}">Get a quick price estimate</a> or <a href="{{ '/contact/' | relative_url }}">book a free home visit</a>.</p>
+  </div>
+</section>
+
+{% include cta-band.html %}

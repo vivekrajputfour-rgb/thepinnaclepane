@@ -1,0 +1,56 @@
+<!-- ============================================================
+     SITE SETTINGS — analytics + lead capture
+     HOW TO UPDATE:
+       ga4Id        -> Google Analytics 4 Measurement ID, e.g. 'G-AB12CD34EF'
+       leadEndpoint -> Google Apps Script web-app URL (ends in /exec)
+       metaPixelId  -> Meta (Facebook/Instagram ads) Pixel / Dataset ID, digits only
+     Leave a value as '' to switch that feature off. See docs/lead-capture-setup.md
+     ============================================================ -->
+<script>
+  window.TPP_CONFIG = {
+    ga4Id: 'G-V6HWFCQMB6',
+    leadEndpoint: 'https://script.google.com/macros/s/AKfycbwKL7TmExIqDJOcKs_DFBd2l7c0VWd_XadyE0imFcpmL6SzHIhnBJcj7T1LeiAMQJ9amQ/exec',
+    metaPixelId: ''
+  };
+  (function () {
+    var id = window.TPP_CONFIG.ga4Id;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    if (!id) return;
+    var sc = document.createElement('script');
+    sc.async = true;
+    sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(sc);
+    gtag('js', new Date());
+    gtag('config', id);
+  })();
+
+  // Remember where the visitor came from (ad click IDs + UTM tags) for this visit,
+  // so every enquiry in the lead sheet shows which campaign brought it.
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search);
+      var keep = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
+      var saved = JSON.parse(sessionStorage.getItem('tpp_src') || '{}');
+      keep.forEach(function (k) { if (q.get(k)) saved[k] = q.get(k); });
+      if (q.get('fbclid')) saved.fbc = 'fb.1.' + Date.now() + '.' + q.get('fbclid');
+      if (!saved.landing) saved.landing = location.pathname;
+      sessionStorage.setItem('tpp_src', JSON.stringify(saved));
+    } catch (e) {}
+  })();
+
+  // Meta Pixel (off until metaPixelId is set). Lead events carry an event_id that the
+  // lead sheet also stores, so a later server-side copy (Conversions API) is not double-counted.
+  (function () {
+    var pid = window.TPP_CONFIG.metaPixelId;
+    window.fbq = window.fbq || function () {};
+    if (!pid) return;
+    !function(f,b,e,v,n,t,s){if(f.fbq&&f.fbq.loaded)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', pid);
+    fbq('track', 'PageView');
+  })();
+</script>
