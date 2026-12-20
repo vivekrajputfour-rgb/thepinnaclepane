@@ -1,0 +1,4 @@
+# GitHub Pages build settings
+# docs/ holds setup notes for the site owner; keep them off the public site.
+exclude:
+  - docs
