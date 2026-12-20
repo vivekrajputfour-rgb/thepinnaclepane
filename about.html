@@ -1,0 +1,91 @@
+---
+layout: default
+permalink: /about/
+title: "About The Pinnacle Pane — Karan Singh"
+description: "The Pinnacle Pane is an authorised Supreme Griham channel partner for uPVC windows and doors in Gurugram & Delhi NCR, led personally by Karan Singh. Free home visit, 20-year warranty."
+heading: "About The Pinnacle Pane"
+---
+{% assign s = site.data.site %}
+<header class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span>›</span> <span class="current">About</span></nav>
+    <h1>About The Pinnacle Pane</h1>
+    <p class="page-hero-sub">Your authorised Supreme Griham channel partner in Gurugram &amp; Delhi NCR — national-brand quality with personal, local service.</p>
+  </div>
+</header>
+
+<section class="about section-pad">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual fade-in">
+        <div class="about-img-main">
+          <img src="{{ '/karan.jpg' | relative_url }}" alt="Karan Singh — Founder, The Pinnacle Pane"
+               style="width:100%;height:100%;object-fit:cover;object-position:top center;"
+               onerror="this.style.display='none';document.getElementById('karanPlaceholder').style.display='flex';" />
+          <div id="karanPlaceholder" style="display:none;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:40px;text-align:center;">
+            <div style="width:100px;height:100px;background:linear-gradient(135deg,var(--gold-dark),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;margin-bottom:16px;">👤</div>
+            <div style="font-family:var(--font-display);font-size:22px;color:var(--text-dark);font-weight:600;">Karan Singh</div>
+            <div style="font-size:12px;color:var(--text-light);letter-spacing:2px;text-transform:uppercase;margin-top:4px;">Founder &amp; Channel Partner</div>
+          </div>
+        </div>
+        <div class="about-badge-card">
+          <div class="about-badge-num">★ 5</div>
+          <div class="about-badge-text">Supreme Certified<br/>Channel Partner</div>
+        </div>
+      </div>
+      <div class="about-content fade-in" style="transition-delay:0.2s">
+        <span class="section-label">About Us</span>
+        <span class="gold-line left"></span>
+        <h2 class="section-title">Meet the Man Behind<br/><em style="font-style:italic;color:var(--gold-dark)">The Pinnacle Pane</em></h2>
+        <p class="section-subtitle" style="margin-top:20px;">
+          <strong>Karan Singh</strong> is the founder and authorised Supreme Griham channel partner behind The Pinnacle Pane — serving homeowners, builders and architects across Gurugram &amp; Delhi NCR. With a passion for quality living spaces, Karan personally oversees every project from first consultation to final installation.
+        </p>
+        <p class="section-subtitle" style="margin-top:16px;">
+          When you work with The Pinnacle Pane, you deal directly with Karan — no middlemen, no call centres. Just expert advice, honest pricing, and the full backing of Supreme Industries' 80-year legacy.
+        </p>
+        <div class="about-features">
+          <div class="about-feature">
+            <div class="about-feature-icon">🏠</div>
+            <div class="about-feature-title">Free Home Visit</div>
+            <div class="about-feature-text">We come to you, measure, advise &amp; quote — at no cost.</div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🛡</div>
+            <div class="about-feature-title">20 Yr Warranty</div>
+            <div class="about-feature-text">Supreme-backed profile warranty with lifelong support.</div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🔧</div>
+            <div class="about-feature-title">Expert Installation</div>
+            <div class="about-feature-text">Trained technicians ensure precision fitting every time.</div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">📞</div>
+            <div class="about-feature-title">After-Sales Care</div>
+            <div class="about-feature-text">We don't disappear after delivery. We're always reachable.</div>
+          </div>
+        </div>
+        <div style="margin-top:32px;">
+          <a href="{{ '/contact/' | relative_url }}" class="btn btn-gold">Book Free Consultation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad-sm section-cream">
+  <div class="container container-narrow page-content">
+    <h2>Why a Supreme Griham channel partner</h2>
+    <p>Supreme is one of India's best-known names in uPVC. As its authorised channel partner, we offer genuine Supreme Griham products with the manufacturer's <strong>20-year profile warranty</strong>, expert measurement and installation, and the full range — <a href="{{ '/upvc-windows/' | relative_url }}">windows</a> and <a href="{{ '/upvc-doors/' | relative_url }}">doors</a> in sliding, casement, tilt &amp; turn, French, bifold and more, with <a href="{{ '/features/decoshield/' | relative_url }}">DecoShield</a> finishes and <a href="{{ '/features/glass-options/' | relative_url }}">glass options</a> for every room.</p>
+    <h2>What we promise</h2>
+    <ul>
+      <li>A free site visit and measurement across Gurugram, Delhi, Faridabad and Noida</li>
+      <li>A written quote with price ranges you can trust</li>
+      <li>Clean, professional installation</li>
+      <li>A response within 2 hours on WhatsApp during business hours</li>
+    </ul>
+    <p>See our <a href="{{ '/areas/gurugram/' | relative_url }}">completed project areas</a>, browse the <a href="{{ '/gallery/' | relative_url }}">gallery</a>, or <a href="{{ '/contact/' | relative_url }}">book your free home visit</a>.</p>
+  </div>
+</section>
+
+{% include cta-band.html %}
