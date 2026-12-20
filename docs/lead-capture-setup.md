@@ -50,3 +50,19 @@ so the same URL keeps working.
    `thepinnaclepane.com`, and add the TXT record it shows at your domain registrar.
 2. Sitemaps → submit `https://thepinnaclepane.com/sitemap.xml`.
 3. Link it to GA4 (GA4 Admin → Product links → Search Console).
+
+## Meta Ads (later — only when you start Facebook/Instagram ads)
+
+The site is already prepared; nothing to do until you run ads.
+
+- **Browser Pixel:** paste your Pixel / Dataset ID (digits) as `metaPixelId` in `index.html`.
+  It sends `PageView` and `Lead` (with an event ID) automatically.
+- **Conversions API (server copy, more reliable):** in the Apps Script, fill in
+  `META_PIXEL_ID` and `META_ACCESS_TOKEN` (Events Manager → your dataset → Settings →
+  Generate access token), then Deploy → Manage deployments → Edit → New version.
+  Each lead is then sent to Meta with hashed phone/email; the sheet's "Sent to Meta"
+  column shows `sent`. The shared event ID stops Meta counting a lead twice.
+- **Audiences:** export the sheet's Name/Phone/Email columns as CSV and upload it in
+  Meta Ads Manager → Audiences → Custom Audience → Customer list, then build a
+  Lookalike from it (Meta needs at least ~100 matched people in one country).
+- The sheet's UTM / fbc / gclid columns show which campaign each enquiry came from.
