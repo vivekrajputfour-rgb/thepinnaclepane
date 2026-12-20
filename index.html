@@ -20,6 +20,70 @@
   <meta property="og:description" content="Premium uPVC doors & windows in Gurugram & Delhi. Authorised Supreme Griham channel partner." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thepinnaclepane.com/" />
+  <meta property="og:image" content="https://thepinnaclepane.com/assets/gallery/sliding-door-living-wood.jpg" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- ============================================================
+       SITE SETTINGS — analytics + lead capture
+       HOW TO UPDATE:
+         ga4Id        -> your Google Analytics 4 Measurement ID, e.g. 'G-AB12CD34EF'
+         leadEndpoint -> your Google Apps Script web-app URL (ends in /exec)
+         metaPixelId  -> your Meta (Facebook/Instagram ads) Pixel / Dataset ID, digits only
+       Leave a value as '' to switch that feature off. See docs/lead-capture-setup.md
+       ============================================================ -->
+  <script>
+    window.TPP_CONFIG = {
+      ga4Id: '',
+      leadEndpoint: '',
+      metaPixelId: ''
+    };
+    (function () {
+      var id = window.TPP_CONFIG.ga4Id;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      if (!id) return;
+      var sc = document.createElement('script');
+      sc.async = true;
+      sc.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+      document.head.appendChild(sc);
+      gtag('js', new Date());
+      gtag('config', id);
+    })();
+
+    // Remember where the visitor came from (ad click IDs + UTM tags) for this visit,
+    // so every enquiry in the lead sheet shows which campaign brought it.
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search);
+        var keep = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid'];
+        var saved = JSON.parse(sessionStorage.getItem('tpp_src') || '{}');
+        keep.forEach(function (k) { if (q.get(k)) saved[k] = q.get(k); });
+        if (q.get('fbclid')) saved.fbc = 'fb.1.' + Date.now() + '.' + q.get('fbclid');
+        if (!saved.landing) saved.landing = location.pathname;
+        sessionStorage.setItem('tpp_src', JSON.stringify(saved));
+      } catch (e) {}
+    })();
+
+    // Meta Pixel (off until metaPixelId is set). Lead events carry an event_id that the
+    // lead sheet also stores, so a later server-side copy (Conversions API) is not double-counted.
+    (function () {
+      var pid = window.TPP_CONFIG.metaPixelId;
+      window.fbq = window.fbq || function () {};
+      if (!pid) return;
+      !function(f,b,e,v,n,t,s){if(f.fbq&&f.fbq.loaded)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', pid);
+      fbq('track', 'PageView');
+    })();
+  </script>
 
   <!-- ============================================================
        FONTS — Google Fonts (loaded externally, no weight on server)
@@ -849,19 +913,6 @@
       padding: 3px 10px;
       border-radius: 50px;
     }
-    .product-enquire {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 18px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--gold-dark);
-      transition: gap 0.3s;
-    }
-    .product-card:hover .product-enquire { gap: 10px; }
 
     /* ============================================================
        TECHNOLOGIES / USP SECTION
@@ -1339,6 +1390,23 @@
       transform: translateY(-2px);
       box-shadow: 0 6px 24px rgba(201,168,76,0.4);
     }
+    .form-submit-alt {
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--gold-dark);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .form-submit-alt:hover { background: var(--cream); }
+    .form-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .form-note {
       font-size: 12px;
       color: var(--text-light);
@@ -2068,7 +2136,7 @@
             <div id="karanPlaceholder" style="display:none;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;padding:40px;text-align:center;">
               <div style="width:100px;height:100px;background:linear-gradient(135deg,var(--gold-dark),var(--gold));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;margin-bottom:16px;">👤</div>
               <div style="font-family:var(--font-display);font-size:22px;color:var(--text-dark);font-weight:600;">Karan Singh</div>
-              <div style="font-size:12px;color:var(--text-light);letter-spacing:2px;text-transform:uppercase;margin-top:4px;">Founder & Dealer</div>
+              <div style="font-size:12px;color:var(--text-light);letter-spacing:2px;text-transform:uppercase;margin-top:4px;">Founder & Channel Partner</div>
               <div style="font-size:12px;color:var(--text-light);margin-top:16px;font-style:italic;">Upload karan.jpg to show photo here</div>
             </div>
           </div>
@@ -2675,6 +2743,8 @@
       <div class="swipe-hint">← Swipe to browse gallery →</div>
 
       <div class="gallery-load-wrap fade-in">
+        <a href="#contact" class="btn btn-gold">Get a Free Quote</a>
+      </div>
     </div>
   </section>
 
@@ -2789,7 +2859,7 @@
               <div class="why-feature-num">01</div>
               <div class="why-feature-body">
                 <div class="why-feature-title">🤝 Personal Attention from Karan Singh</div>
-                <div class="why-feature-text">Deal directly with the dealer — no middlemen, no call centres. Karan personally ensures your project runs smoothly from start to finish.</div>
+                <div class="why-feature-text">Deal directly with your authorised Supreme Griham channel partner — no middlemen, no call centres. Karan personally ensures your project runs smoothly from start to finish.</div>
               </div>
             </div>
             <div class="why-feature">
@@ -2953,9 +3023,12 @@
               <option>Slider Windows</option>
               <option>Casement Windows</option>
               <option>Tilt & Turn Windows</option>
+              <option>Fixed / Picture Windows</option>
               <option>Sliding Doors</option>
               <option>Casement Doors</option>
               <option>Slide & Fold Doors</option>
+              <option>French Doors</option>
+              <option>Glass & Accessories</option>
               <option>Smart Lock & Automation</option>
               <option>Complete Home — Doors & Windows</option>
               <option>Not Sure — Need Consultation</option>
@@ -2965,15 +3038,27 @@
             <label class="form-label" for="fmessage">Additional Details</label>
             <textarea class="form-textarea" id="fmessage" placeholder="Number of windows/doors, apartment or independent house, preferred timeline, any specific requirements..."></textarea>
           </div>
-          <!-- Sends enquiry to WhatsApp — no server needed! -->
+          <!-- Spam trap: real visitors never see or fill this -->
+          <div class="form-hp" aria-hidden="true">
+            <label for="fwebsite">Website</label>
+            <input type="text" id="fwebsite" tabindex="-1" autocomplete="off" />
+          </div>
+          <!-- Saves the enquiry (if leadEndpoint is set) and opens WhatsApp -->
           <button class="form-submit" onclick="submitToWhatsApp()">
             Send Enquiry via WhatsApp →
           </button>
+          <!-- Only shown when leadEndpoint is set: saves the enquiry without WhatsApp -->
+          <button class="form-submit-alt" id="callbackBtn" style="display:none;" onclick="requestCallback()">
+            No WhatsApp? Request a Call Back
+          </button>
           <div class="form-note">
-            Your details will be sent directly to Karan Singh via WhatsApp. We respond within 2 hours.
+            Your details go directly to Karan Singh. We respond within 2 hours. See our <a href="privacy.html">privacy policy</a>.
           </div>
           <div class="form-success" id="formSuccess">
             ✅ Redirecting to WhatsApp... If it didn't open, <a href="https://wa.me/919268242050" target="_blank">click here</a>.
+          </div>
+          <div class="form-success" id="callbackSuccess">
+            ✅ Thank you! Karan will call you back within 2 hours (Mon–Sat, 9 AM – 7 PM).
           </div>
         </div>
       </div>
@@ -3008,9 +3093,7 @@
             Authorised Supreme Griham Channel Partner
           </div>
           <div class="footer-social">
-            <!-- HOW TO UPDATE: Replace # with your actual social media profile URLs -->
-            <a href="#" target="_blank" class="footer-social-link" aria-label="Facebook">f</a>
-            <a href="#" target="_blank" class="footer-social-link" aria-label="Instagram">📷</a>
+            <!-- HOW TO UPDATE: To add Facebook/Instagram, copy a line below and put your real profile URL in href -->
             <a href="https://wa.me/919268242050" target="_blank" class="footer-social-link" aria-label="WhatsApp">💬</a>
             <a href="https://www.youtube.com/@SupremeGriham" target="_blank" class="footer-social-link" aria-label="YouTube">▶</a>
           </div>
@@ -3021,8 +3104,11 @@
             <a href="#products" onclick="switchTab('windows',null)">Slider Windows</a>
             <a href="#products" onclick="switchTab('windows',null)">Casement Windows</a>
             <a href="#products" onclick="switchTab('windows',null)">Tilt & Turn Windows</a>
+            <a href="#products" onclick="switchTab('windows',null)">Fixed / Picture Windows</a>
             <a href="#products" onclick="switchTab('doors',null)">Sliding Doors</a>
             <a href="#products" onclick="switchTab('doors',null)">Casement Doors</a>
+            <a href="#products" onclick="switchTab('doors',null)">Slide & Fold Doors</a>
+            <a href="#products" onclick="switchTab('doors',null)">French Doors</a>
             <a href="#products" onclick="switchTab('doors',null)">Smart Lock Doors</a>
           </div>
         </div>
@@ -3062,12 +3148,12 @@
       </div>
       <div class="footer-bottom">
         <div style="color:rgba(250,247,240,0.35);">
-          © 2025 The Pinnacle Pane. All rights reserved. | An authorised Supreme Griham channel partner.
+          © <span id="copyYear">2026</span> The Pinnacle Pane. All rights reserved. | An authorised Supreme Griham channel partner.
         </div>
         <div class="footer-bottom-right">
-          <a href="#home">Privacy Policy</a>
-          <a href="#home">Terms of Service</a>
-          <a href="https://www.supreme.co.in/griham" target="_blank">Supreme Griham Official</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms of Service</a>
+          <a href="https://www.supreme.co.in/griham" target="_blank" rel="noopener">Supreme Griham Official</a>
         </div>
       </div>
     </div>
@@ -3118,38 +3204,95 @@
     }
 
     // ============================================================
-    // PRODUCT ENQUIRY: Opens WhatsApp with product name pre-filled
-    // HOW TO UPDATE: Change the phone number in the URL
+    // CONTACT FORM
+    // 1. Saves every enquiry to your Google Sheet (if TPP_CONFIG.leadEndpoint is set),
+    //    so you keep the lead even if the visitor never presses Send in WhatsApp.
+    // 2. Opens WhatsApp with the enquiry pre-filled (main button), or
+    //    just saves it as a call-back request (second button).
+    // HOW TO UPDATE: Change the phone number in the wa.me URL below
     // ============================================================
-    function enquireProduct(productName) {
-      const msg = encodeURIComponent(`Hi, I'm interested in ${productName} from Supreme Griham. Please share details and pricing.`);
-      window.open(`https://wa.me/919268242050?text=${msg}`, '_blank');
+    function readLeadForm() {
+      const v = id => document.getElementById(id).value.trim();
+      const lead = {
+        name: v('fname'), phone: v('fphone'), email: v('femail'),
+        location: v('flocation'), product: v('fproduct'), message: v('fmessage'),
+        website: v('fwebsite') // spam trap
+      };
+      if (!lead.name || !lead.phone) {
+        alert('Please fill in your name and phone number.');
+        return null;
+      }
+      if (lead.phone.replace(/\D/g, '').length < 10) {
+        alert('Please enter a valid phone number (at least 10 digits).');
+        return null;
+      }
+      return lead;
     }
 
-    // ============================================================
-    // CONTACT FORM: Sends data to WhatsApp (no server needed!)
-    // HOW TO UPDATE: Change the phone number in the URL below
-    // ============================================================
+    function readCookie(name) {
+      const m = document.cookie.match('(?:^|; )' + name + '=([^;]*)');
+      return m ? decodeURIComponent(m[1]) : '';
+    }
+
+    function saveLead(lead, channel) {
+      // One ID per enquiry, shared by the sheet, GA4 and Meta, so they can be matched later
+      const eventId = 'lead_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8);
+      if (!lead.website) fbq('track', 'Lead', { content_name: lead.product || 'not set', content_category: channel }, { eventID: eventId });
+      const url = window.TPP_CONFIG && window.TPP_CONFIG.leadEndpoint;
+      if (!url || lead.website) return;
+      let src = {};
+      try { src = JSON.parse(sessionStorage.getItem('tpp_src') || '{}'); } catch (e) {}
+      const params = new URLSearchParams(Object.assign({}, lead, {
+        channel: channel,
+        page: location.href,
+        referrer: document.referrer,
+        utm_source: src.utm_source || '', utm_medium: src.utm_medium || '',
+        utm_campaign: src.utm_campaign || '', utm_content: src.utm_content || '',
+        gclid: src.gclid || '',
+        fbc: readCookie('_fbc') || src.fbc || '',
+        fbp: readCookie('_fbp'),
+        event_id: eventId,
+        user_agent: navigator.userAgent
+      }));
+      // no-cors + keepalive: fire-and-forget, survives the tab switching to WhatsApp
+      fetch(url, { method: 'POST', mode: 'no-cors', keepalive: true, body: params }).catch(() => {});
+    }
+
     function submitToWhatsApp() {
-      const name     = document.getElementById('fname').value.trim();
-      const phone    = document.getElementById('fphone').value.trim();
-      const email    = document.getElementById('femail').value.trim();
-      const location = document.getElementById('flocation').value.trim();
-      const product  = document.getElementById('fproduct').value;
-      const message  = document.getElementById('fmessage').value.trim();
+      const lead = readLeadForm();
+      if (!lead) return;
+      saveLead(lead, 'whatsapp');
+      gtag('event', 'generate_lead', { method: 'whatsapp_form', product: lead.product || 'not set' });
 
-      if (!name || !phone) {
-        alert('Please fill in your name and phone number.');
-        return;
-      }
-
-      const text = `🏠 *New Enquiry — The Pinnacle Pane*\n\n*Name:* ${name}\n*Phone:* ${phone}${email ? '\n*Email:* ' + email : ''}${location ? '\n*Location:* ' + location : ''}${product ? '\n*Interested In:* ' + product : ''}${message ? '\n*Details:* ' + message : ''}\n\n_Sent from thepinnaclepane.in_`;
+      const text = `🏠 *New Enquiry — The Pinnacle Pane*\n\n*Name:* ${lead.name}\n*Phone:* ${lead.phone}${lead.email ? '\n*Email:* ' + lead.email : ''}${lead.location ? '\n*Location:* ' + lead.location : ''}${lead.product ? '\n*Interested In:* ' + lead.product : ''}${lead.message ? '\n*Details:* ' + lead.message : ''}\n\n_Sent from thepinnaclepane.com_`;
 
       document.getElementById('formSuccess').style.display = 'block';
-      setTimeout(() => {
-        window.open(`https://wa.me/919268242050?text=${encodeURIComponent(text)}`, '_blank');
-      }, 500);
+      // Opened straight from the click so pop-up blockers allow it
+      window.open(`https://wa.me/919268242050?text=${encodeURIComponent(text)}`, '_blank');
     }
+
+    function requestCallback() {
+      const lead = readLeadForm();
+      if (!lead) return;
+      saveLead(lead, 'callback');
+      gtag('event', 'generate_lead', { method: 'callback_form', product: lead.product || 'not set' });
+      document.getElementById('callbackSuccess').style.display = 'block';
+    }
+
+    if (window.TPP_CONFIG && window.TPP_CONFIG.leadEndpoint) {
+      document.getElementById('callbackBtn').style.display = 'block';
+    }
+
+    // Track WhatsApp and phone clicks anywhere on the page (shows in GA4 as events)
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href]');
+      if (!a) return;
+      const href = a.getAttribute('href');
+      if (href.startsWith('https://wa.me/')) gtag('event', 'whatsapp_click', { link_text: a.textContent.trim().slice(0, 60) });
+      else if (href.startsWith('tel:')) gtag('event', 'phone_click', { link_text: a.textContent.trim().slice(0, 60) });
+    });
+
+    document.getElementById('copyYear').textContent = new Date().getFullYear();
 
     // ============================================================
     // SCROLL ANIMATION: Fade in elements as they enter viewport
@@ -3208,6 +3351,7 @@
       document.body.style.overflow = 'hidden';
     }
     function closeLightbox() {
+      window._galleryMode = false;
       document.getElementById('lightboxOverlay').classList.remove('open');
       document.body.style.overflow = '';
     }
@@ -3215,13 +3359,16 @@
       if (e.target === document.getElementById('lightboxOverlay')) closeLightbox();
     }
     function lightboxNav(dir) {
-      currentLightboxIndex = (currentLightboxIndex + dir + lightboxImages.length) % lightboxImages.length;
-      const item = lightboxImages[currentLightboxIndex];
+      // Gallery photos navigate among visible gallery items; product images among products
+      const list = (window._galleryMode && window._galleryImgs) ? window._galleryImgs : lightboxImages;
+      currentLightboxIndex = (currentLightboxIndex + dir + list.length) % list.length;
+      const item = list[currentLightboxIndex];
       document.getElementById('lightboxImg').src = item.src;
       document.getElementById('lightboxCaption').textContent = item.caption;
     }
-    // Close lightbox on Escape key
+    // Keyboard: Escape closes, arrows navigate — only while the lightbox is open
     document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lightboxOverlay').classList.contains('open')) return;
       if (e.key === 'Escape') closeLightbox();
       if (e.key === 'ArrowRight') lightboxNav(1);
       if (e.key === 'ArrowLeft') lightboxNav(-1);
@@ -3265,25 +3412,6 @@
       document.body.style.overflow = 'hidden';
     }
 
-    // Patch lightboxNav to support gallery mode navigation
-    const _origLightboxNav = lightboxNav;
-    lightboxNav = function(dir) {
-      if (window._galleryMode && window._galleryImgs) {
-        currentLightboxIndex = (currentLightboxIndex + dir + window._galleryImgs.length) % window._galleryImgs.length;
-        document.getElementById('lightboxImg').src = window._galleryImgs[currentLightboxIndex].src;
-        document.getElementById('lightboxCaption').textContent = window._galleryImgs[currentLightboxIndex].caption;
-      } else {
-        _origLightboxNav(dir);
-      }
-    };
-
-    // Reset gallery mode on lightbox close
-    const _origCloseLightbox = closeLightbox;
-    closeLightbox = function() {
-      window._galleryMode = false;
-      _origCloseLightbox();
-    };
-
     // Logo loads naturally — fallback text shown via onerror on the img tag above
     // If you rename your logo file, update src="logo.png" in the nav HTML
   </script>
@@ -3312,7 +3440,9 @@
     "@type": "LocalBusiness",
     "name": "The Pinnacle Pane",
     "description": "Authorised Supreme Griham channel partner offering premium uPVC doors and windows in Gurugram and Delhi NCR.",
-    "url": "https://thepinnaclepane.com",
+    "url": "https://thepinnaclepane.com/",
+    "logo": "https://thepinnaclepane.com/logo.png",
+    "image": "https://thepinnaclepane.com/assets/gallery/sliding-door-living-wood.jpg",
     "telephone": "+919268242050",
     "email": "thepinnaclepane@gmail.com",
     "address": {
@@ -3325,8 +3455,8 @@
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": 28.4589,
-      "longitude": 77.0503
+      "latitude": 28.46049,
+      "longitude": 77.0794088
     },
     "openingHoursSpecification": [
       {
