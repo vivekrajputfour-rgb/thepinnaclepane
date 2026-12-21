@@ -35,9 +35,9 @@
   "priceRange": "₹₹",
   "brand": { "@type": "Brand", "name": "Supreme Griham" },
   "sameAs": [
-    "https://wa.me/{{ s.phone_e164 }}"{% if s.youtube_url != "" %},
-    {{ s.youtube_url | jsonify }}{% endif %}{% if s.facebook_url != "" %},
-    {{ s.facebook_url | jsonify }}{% endif %}{% if s.instagram_url != "" %},
+    "https://wa.me/{{ s.phone_e164 }}"{% if s.youtube_url and s.youtube_url != "" %},
+    {{ s.youtube_url | jsonify }}{% endif %}{% if s.facebook_url and s.facebook_url != "" %},
+    {{ s.facebook_url | jsonify }}{% endif %}{% if s.instagram_url and s.instagram_url != "" %},
     {{ s.instagram_url | jsonify }}{% endif %}
   ]
 }

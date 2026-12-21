@@ -19,9 +19,9 @@
         </div>
         <div class="footer-social">
           <a href="https://wa.me/{{ s.phone_e164 }}" target="_blank" rel="noopener" class="footer-social-link" aria-label="WhatsApp">💬</a>
-          {% if s.youtube_url != "" %}<a href="{{ s.youtube_url }}" target="_blank" rel="noopener" class="footer-social-link" aria-label="YouTube">▶</a>{% endif %}
-          {% if s.facebook_url != "" %}<a href="{{ s.facebook_url }}" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook">f</a>{% endif %}
-          {% if s.instagram_url != "" %}<a href="{{ s.instagram_url }}" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">📷</a>{% endif %}
+          {% if s.youtube_url and s.youtube_url != "" %}<a href="{{ s.youtube_url }}" target="_blank" rel="noopener" class="footer-social-link" aria-label="YouTube">▶</a>{% endif %}
+          {% if s.facebook_url and s.facebook_url != "" %}<a href="{{ s.facebook_url }}" target="_blank" rel="noopener" class="footer-social-link" aria-label="Facebook">f</a>{% endif %}
+          {% if s.instagram_url and s.instagram_url != "" %}<a href="{{ s.instagram_url }}" target="_blank" rel="noopener" class="footer-social-link" aria-label="Instagram">📷</a>{% endif %}
         </div>
       </div>
       <div>
@@ -48,6 +48,7 @@
           <a href="{{ '/areas/gurugram/' | relative_url }}">Areas We Serve</a>
           <a href="{{ '/blog/' | relative_url }}">Blog</a>
           <a href="{{ '/contact/' | relative_url }}">Contact</a>
+          {% if s.review_url and s.review_url != "" %}<a href="{{ '/review/' | relative_url }}">★ Review us on Google</a>{% endif %}
           <a href="{{ s.catalogue_url }}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:500;">📄 Product Catalogue</a>
         </div>
       </div>

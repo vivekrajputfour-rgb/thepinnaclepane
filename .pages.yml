@@ -86,6 +86,10 @@ content:
       - name: youtube_url
         label: YouTube URL
         type: string
+      - name: review_url
+        label: Google review link
+        type: string
+        description: From Google Business Profile → Get more reviews. Used by the /review/ page and QR.
       - name: facebook_url
         label: Facebook page URL
         type: string

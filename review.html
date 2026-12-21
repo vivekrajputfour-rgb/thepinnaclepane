@@ -1,0 +1,56 @@
+---
+layout: default
+permalink: /review/
+title: "Leave The Pinnacle Pane a Google Review"
+description: "Happy with your new Supreme Griham uPVC windows or doors? Leave The Pinnacle Pane a quick Google review — tap the button or scan the QR code. Thank you!"
+heading: "Leave us a review"
+---
+{% assign s = site.data.site %}
+<header class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span>›</span> <span class="current">Review us</span></nav>
+    <h1>Happy with your new windows &amp; doors?</h1>
+    <p class="page-hero-sub">A quick Google review takes 30 seconds and helps other families in Gurugram &amp; Delhi NCR find a channel partner they can trust. Thank you — it means a lot to a small family business.</p>
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container container-narrow" style="text-align:center;">
+    <a href="{{ s.review_url }}" target="_blank" rel="noopener" class="btn btn-gold" style="font-size:16px;padding:16px 34px;">⭐ Leave a Google review</a>
+    <p style="margin-top:14px;color:var(--text-light);font-size:14px;">Opens Google — pick your star rating and add a line about your experience.</p>
+
+    <div class="review-qr-card">
+      <div class="review-qr-img">
+        <img src="{{ '/assets/review-qr.svg' | relative_url }}" alt="QR code to review The Pinnacle Pane on Google" width="220" height="220" />
+      </div>
+      <div class="review-qr-text">
+        <h2>Scan to review</h2>
+        <p>Point your phone camera at this code to open our Google review page. Handy at a handover or site visit.</p>
+        <a href="{{ '/assets/review-qr.png' | relative_url }}" download class="btn btn-outline" style="font-size:13px;">⬇ Download QR (PNG) to print</a>
+      </div>
+    </div>
+
+    <div class="review-steps">
+      <div class="review-step"><span>1</span><p>Tap the button or scan the code</p></div>
+      <div class="review-step"><span>2</span><p>Choose your star rating</p></div>
+      <div class="review-step"><span>3</span><p>Add a line about your experience</p></div>
+    </div>
+
+    <p style="margin-top:34px;color:var(--text-light);">Prefer WhatsApp? <a href="https://wa.me/{{ s.phone_e164 }}">Message us</a> and we'll send the review link to your phone.</p>
+  </div>
+</section>
+
+<style>
+  .review-qr-card{display:flex;gap:28px;align-items:center;justify-content:center;flex-wrap:wrap;
+    background:var(--white);border:1px solid var(--cream-dark);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:28px;margin:40px auto 0;max-width:620px;text-align:left}
+  .review-qr-img img{display:block;border:1px solid var(--cream-dark);border-radius:10px;padding:8px;background:#fff}
+  .review-qr-text{flex:1;min-width:220px}
+  .review-qr-text h2{font-family:var(--font-display);font-size:24px;color:var(--text-dark);margin-bottom:8px}
+  .review-qr-text p{color:var(--text-light);font-size:14px;line-height:1.7;margin-bottom:16px}
+  .review-steps{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+  .review-step{display:flex;align-items:center;gap:12px;background:var(--cream);border-radius:var(--radius);padding:14px 20px}
+  .review-step span{display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;
+    background:linear-gradient(135deg,var(--gold-dark),var(--gold));color:#fff;font-weight:700;flex:none}
+  .review-step p{margin:0;font-size:14px;color:var(--text-dark)}
+</style>
