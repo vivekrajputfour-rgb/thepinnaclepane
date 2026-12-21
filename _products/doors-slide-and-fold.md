@@ -3,6 +3,8 @@ title: uPVC Slide & Fold (Bifold) Doors in Gurugram
 short_label: Slide & Fold Doors
 heading: uPVC Slide & Fold (Bifold) Doors
 permalink: /upvc-doors/slide-and-fold/
+animation: bifold
+animation_label: "slide & fold — panels concertina neatly to one side"
 category: door
 enquiry_product: Slide & Fold Doors
 price_from: 700

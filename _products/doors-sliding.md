@@ -3,6 +3,8 @@ title: uPVC Sliding Doors in Gurugram
 short_label: Sliding Doors
 heading: uPVC Sliding Doors
 permalink: /upvc-doors/sliding/
+animation: sliding
+animation_label: "sliding door — glides sideways to open"
 category: door
 enquiry_product: Sliding Doors
 price_from: 700
