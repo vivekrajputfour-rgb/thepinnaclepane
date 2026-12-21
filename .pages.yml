@@ -1,6 +1,27 @@
-media: assets/gallery
+media:
+  input: assets/gallery
+  output: /assets/gallery
 
 content:
+  - name: gallery
+    label: Gallery photos
+    type: file
+    path: _data/gallery.yml
+    list: true
+    fields:
+      - name: image
+        label: Photo
+        type: image
+        required: true
+      - name: alt
+        label: Description (alt text for SEO)
+        type: string
+      - name: cat
+        label: Category
+        type: select
+        default: windows
+        options:
+          values: [windows, doors, exhibition]
   - name: posts
     label: Blog posts
     type: collection

@@ -1,56 +1,57 @@
 # ============================================================
-# Gallery images. cat = windows | doors (used by the filter).
-# These are final-product photos. To add a photo, upload it to
-# assets/gallery/ and add a line here with its file, alt text and cat.
+# Gallery images. cat = windows | doors | exhibition (the filter buttons).
+# Easiest way to add photos: the browser editor (Pages CMS) → Gallery.
+# Or manually: put the image in assets/gallery/ and add an entry below
+# with its image path, alt text and cat.
 # ============================================================
-- file: sliding-door-living-wood.jpg
+- image: /assets/gallery/sliding-door-living-wood.jpg
   cat: doors
   alt: Wood-finish uPVC sliding door in a living room
-- file: french-door-living.jpg
+- image: /assets/gallery/french-door-living.jpg
   cat: doors
   alt: uPVC French door opening into a living space
-- file: casement-window-classic.jpg
+- image: /assets/gallery/casement-window-classic.jpg
   cat: windows
   alt: Classic uPVC casement window
-- file: sliding-door-balcony-view.jpg
+- image: /assets/gallery/sliding-door-balcony-view.jpg
   cat: doors
   alt: uPVC sliding door with a balcony skyline view
-- file: casement-bay-window.jpg
+- image: /assets/gallery/casement-bay-window.jpg
   cat: windows
   alt: uPVC casement bay window with Georgian bars
-- file: bifold-door-patio.jpg
+- image: /assets/gallery/bifold-door-patio.jpg
   cat: doors
   alt: uPVC slide and fold (bifold) door onto a patio
-- file: sliding-window-living.jpg
+- image: /assets/gallery/sliding-window-living.jpg
   cat: windows
   alt: uPVC sliding window in a living room
-- file: entrance-door-exterior.jpg
+- image: /assets/gallery/entrance-door-exterior.jpg
   cat: doors
   alt: uPVC entrance door with transom, exterior
-- file: casement-window-garden.jpg
+- image: /assets/gallery/casement-window-garden.jpg
   cat: windows
   alt: uPVC casement window overlooking a garden
-- file: sliding-doors-terrace.jpg
+- image: /assets/gallery/sliding-doors-terrace.jpg
   cat: doors
   alt: uPVC sliding doors onto a terrace
-- file: sliding-window-bedroom-wood.jpg
+- image: /assets/gallery/sliding-window-bedroom-wood.jpg
   cat: windows
   alt: Wood-finish uPVC sliding window in a bedroom
-- file: french-door-garden.jpg
+- image: /assets/gallery/french-door-garden.jpg
   cat: doors
   alt: uPVC French door opening to a garden
-- file: casement-window-living.jpg
+- image: /assets/gallery/casement-window-living.jpg
   cat: windows
   alt: uPVC casement window in a living room
-- file: sliding-door-dining.jpg
+- image: /assets/gallery/sliding-door-dining.jpg
   cat: doors
   alt: uPVC sliding door in a dining room
-- file: sliding-window-kitchen.jpg
+- image: /assets/gallery/sliding-window-kitchen.jpg
   cat: windows
   alt: uPVC sliding window in a kitchen
-- file: sliding-door-night-view.jpg
+- image: /assets/gallery/sliding-door-night-view.jpg
   cat: doors
   alt: uPVC sliding door with a night city view
-- file: awning-window-bathroom.jpg
+- image: /assets/gallery/awning-window-bathroom.jpg
   cat: windows
   alt: uPVC awning window in a bathroom
