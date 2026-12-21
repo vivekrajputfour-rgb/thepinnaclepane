@@ -1,19 +1,17 @@
-# ============================================================
-# Business details — edit these once and they update across the whole site
-# (header, footer, contact page, structured data).
-# ============================================================
 business_name: The Pinnacle Pane
 tagline: Supreme Door & Window Solutions
-phone_display: "+91 92682 42050"
-phone_e164: "919268242050"          # used in tel: and wa.me links (no + or spaces)
+phone_display: +91 92682 42050
+phone_e164: "919268242050"
 email: thepinnaclepane@gmail.com
 hours_short: "Mon–Sat: 9am – 7pm"
 hours_long: "Monday – Saturday: 9:00 AM – 7:00 PM · Sunday: By Appointment"
+catalogue_url: https://drive.google.com/file/d/19ZBHm-GWB7pIcsWLsVhBkVqaTpZHj0bp/view?usp=drive_link
 warranty_years: 20
-
+youtube_url: https://www.youtube.com/@SupremeGriham
+instagram_url: https://www.instagram.com/thepinnaclepane/
 address:
-  line1: "D 212, First Floor"
-  line2: "Sushant Shopping Arcade"
+  line1: D 212, First Floor
+  line2: Sushant Shopping Arcade
   city: Gurugram
   region: Haryana
   postcode: "122009"
@@ -21,14 +19,7 @@ address:
 geo:
   lat: 28.46049
   lng: 77.0794088
-map_embed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3508.2!2d77.0787735!3d28.4602689!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d190809f862d1%3A0x6a539f17a535c112!2sSushant%20Shopping%20Arcade!5e0!3m2!1sen!2sin!4v1234567890"
-
-catalogue_url: "https://drive.google.com/file/d/19ZBHm-GWB7pIcsWLsVhBkVqaTpZHj0bp/view?usp=drive_link"
-youtube_url: "https://www.youtube.com/@SupremeGriham"
-# Add real profile URLs here to show the icons in the footer (leave blank to hide)
-facebook_url: ""
-instagram_url: ""
-
+map_embed: https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3508.2!2d77.0787735!3d28.4602689!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d190809f862d1%3A0x6a539f17a535c112!2sSushant%20Shopping%20Arcade!5e0!3m2!1sen!2sin!4v1234567890
 areas_served:
   - Gurugram
   - Gurgaon
@@ -36,17 +27,13 @@ areas_served:
   - Delhi NCR
   - Faridabad
   - Noida
-
-# Pricing used by the estimate calculator and price guide.
-# All figures are ₹ per square foot, GST included, installation included.
-# Project/bulk pricing is quoted individually, so the calculator shows retail only.
 pricing:
-  currency: "₹"
-  unit: "per sq ft"
-  gst: "included"
-  bulk_threshold_units: 10        # 10+ windows/doors = project enquiry, not calculator
+  currency: ₹
+  unit: per sq ft
+  gst: included
   retail_low: 700
   retail_high: 1000
+  bulk_threshold_units: 10
   disclaimer: >-
     This is an indicative range only. Your actual price depends on the exact
     sizes, product type, glass, finish, hardware and site conditions, and is
