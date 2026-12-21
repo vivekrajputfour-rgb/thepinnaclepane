@@ -3,6 +3,8 @@ title: uPVC Casement & Entrance Doors in Gurugram
 short_label: Casement Doors
 heading: uPVC Casement & Entrance Doors
 permalink: /upvc-doors/casement/
+animation: casement
+animation_label: "casement door — swings fully open on its hinge"
 category: door
 enquiry_product: Casement Doors
 price_from: 700

@@ -112,6 +112,67 @@
       </svg>
       {% endif %}
 
+      {% if include.type == "french" %}
+      <svg class="tpp-anim-svg" viewBox="-150 -10 740 360" role="img" aria-label="Animation of French doors: two leaves swing open from the centre">
+        <defs>
+          <linearGradient id="tppGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#cfe3f2"/><stop offset="55%" stop-color="#e9f2f9"/><stop offset="100%" stop-color="#d4e6f1"/>
+          </linearGradient>
+          <linearGradient id="tppFrame" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b8923a"/><stop offset="100%" stop-color="#8B6914"/>
+          </linearGradient>
+          <clipPath id="tppClipFL"><rect x="56" y="34" width="164" height="272" rx="3"/></clipPath>
+          <clipPath id="tppClipFR"><rect x="220" y="34" width="164" height="272" rx="3"/></clipPath>
+        </defs>
+        <rect x="40" y="20" width="360" height="300" rx="8" fill="#fbf8f1" stroke="url(#tppFrame)" stroke-width="10"/>
+        <rect x="56" y="34" width="328" height="272" rx="3" fill="#eadfc6"/>
+        <g class="tpp-breeze" fill="none" stroke="#8aa0b0" stroke-width="3" stroke-linecap="round" opacity="0">
+          <path d="M196 150 q24 -10 48 0"/><path d="M194 185 q26 -12 52 0"/><path d="M196 220 q24 -10 48 0"/>
+        </g>
+        <!-- left leaf (hinged left) -->
+        <g class="tpp-french-l">
+          <rect x="56" y="34" width="164" height="272" rx="3" fill="url(#tppGlass)"/>
+          <g clip-path="url(#tppClipFL)"><rect class="tpp-sheen" x="-120" y="34" width="60" height="272" fill="#ffffff" opacity="0.35" transform="skewX(-18)"/></g>
+          <rect x="56" y="34" width="164" height="272" rx="3" fill="none" stroke="url(#tppFrame)" stroke-width="7"/>
+          <rect x="206" y="156" width="7" height="34" rx="3.5" fill="#6f540f"/>
+        </g>
+        <!-- right leaf (hinged right) -->
+        <g class="tpp-french-r">
+          <rect x="220" y="34" width="164" height="272" rx="3" fill="url(#tppGlass)"/>
+          <g clip-path="url(#tppClipFR)"><rect class="tpp-sheen tpp-sheen-2" x="100" y="34" width="60" height="272" fill="#ffffff" opacity="0.35" transform="skewX(-18)"/></g>
+          <rect x="220" y="34" width="164" height="272" rx="3" fill="none" stroke="url(#tppFrame)" stroke-width="7"/>
+          <rect x="227" y="156" width="7" height="34" rx="3.5" fill="#6f540f"/>
+        </g>
+      </svg>
+      {% endif %}
+
+      {% if include.type == "bifold" %}
+      <svg class="tpp-anim-svg" viewBox="-40 -10 500 360" role="img" aria-label="Animation of a slide and fold door: panels concertina to one side">
+        <defs>
+          <linearGradient id="tppGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#cfe3f2"/><stop offset="55%" stop-color="#e9f2f9"/><stop offset="100%" stop-color="#d4e6f1"/>
+          </linearGradient>
+          <linearGradient id="tppFrame" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b8923a"/><stop offset="100%" stop-color="#8B6914"/>
+          </linearGradient>
+        </defs>
+        <rect x="24" y="20" width="392" height="300" rx="8" fill="#fbf8f1" stroke="url(#tppFrame)" stroke-width="10"/>
+        <rect x="40" y="34" width="360" height="272" rx="3" fill="#eadfc6"/>
+        <rect x="36" y="34" width="372" height="6" rx="3" fill="#e4d9bf"/>
+        <rect x="36" y="300" width="372" height="6" rx="3" fill="#e4d9bf"/>
+        <g class="tpp-breeze" fill="none" stroke="#8aa0b0" stroke-width="3" stroke-linecap="round" opacity="0">
+          <path d="M300 150 q24 -10 48 0"/><path d="M298 190 q26 -12 52 0"/><path d="M300 230 q24 -10 48 0"/>
+        </g>
+        <!-- 4 panels that fold/concertina to the left -->
+        <g class="tpp-bifold">
+          <g class="tpp-bf-p tpp-bf-1"><rect x="40" y="34" width="90" height="272" fill="url(#tppGlass)" stroke="url(#tppFrame)" stroke-width="6"/></g>
+          <g class="tpp-bf-p tpp-bf-2"><rect x="130" y="34" width="90" height="272" fill="url(#tppGlass)" stroke="url(#tppFrame)" stroke-width="6"/></g>
+          <g class="tpp-bf-p tpp-bf-3"><rect x="220" y="34" width="90" height="272" fill="url(#tppGlass)" stroke="url(#tppFrame)" stroke-width="6"/></g>
+          <g class="tpp-bf-p tpp-bf-4"><rect x="310" y="34" width="90" height="272" fill="url(#tppGlass)" stroke="url(#tppFrame)" stroke-width="6"/><rect x="384" y="156" width="7" height="34" rx="3.5" fill="#6f540f"/></g>
+        </g>
+      </svg>
+      {% endif %}
+
       <p class="tpp-anim-caption">Illustration — {{ include.label | default: "how this window operates" }}. Not an actual installation photo.</p>
     </div>
   </div>
@@ -167,12 +228,32 @@
     94%,100% {transform:perspective(1000px) rotateY(0deg)}
   }
 
+  /* French doors: two leaves swing open from the centre */
+  .tpp-french-l{transform-box:fill-box;transform-origin:left center;animation:tppFrenchL 6s ease-in-out infinite}
+  .tpp-french-r{transform-box:fill-box;transform-origin:right center;animation:tppFrenchR 6s ease-in-out infinite}
+  @keyframes tppFrenchL{0%,10%{transform:perspective(1100px) rotateY(0)}40%,60%{transform:perspective(1100px) rotateY(60deg)}90%,100%{transform:perspective(1100px) rotateY(0)}}
+  @keyframes tppFrenchR{0%,10%{transform:perspective(1100px) rotateY(0)}40%,60%{transform:perspective(1100px) rotateY(-60deg)}90%,100%{transform:perspective(1100px) rotateY(0)}}
+
+  /* Slide & fold: panels concertina to the left */
+  .tpp-bf-p{transform-box:fill-box}
+  .tpp-bf-1{transform-origin:left center;animation:tppBf1 7s ease-in-out infinite}
+  .tpp-bf-2{transform-origin:left center;animation:tppBf2 7s ease-in-out infinite}
+  .tpp-bf-3{transform-origin:left center;animation:tppBf3 7s ease-in-out infinite}
+  .tpp-bf-4{transform-origin:left center;animation:tppBf4 7s ease-in-out infinite}
+  @keyframes tppBf1{0%,10%{transform:perspective(1300px) translateX(0) rotateY(0)}42%,62%{transform:perspective(1300px) translateX(0) rotateY(-62deg)}92%,100%{transform:perspective(1300px) translateX(0) rotateY(0)}}
+  @keyframes tppBf2{0%,10%{transform:perspective(1300px) translateX(0) rotateY(0)}42%,62%{transform:perspective(1300px) translateX(-58px) rotateY(62deg)}92%,100%{transform:perspective(1300px) translateX(0) rotateY(0)}}
+  @keyframes tppBf3{0%,10%{transform:perspective(1300px) translateX(0) rotateY(0)}42%,62%{transform:perspective(1300px) translateX(-116px) rotateY(-62deg)}92%,100%{transform:perspective(1300px) translateX(0) rotateY(0)}}
+  @keyframes tppBf4{0%,10%{transform:perspective(1300px) translateX(0) rotateY(0)}42%,62%{transform:perspective(1300px) translateX(-174px) rotateY(62deg)}92%,100%{transform:perspective(1300px) translateX(0) rotateY(0)}}
+
   @media (prefers-reduced-motion: reduce){
     .tpp-slide,.tpp-sheen,.tpp-breeze,.tpp-breeze-1,.tpp-breeze-2,.tpp-breeze-3,
-    .tpp-casement,.tpp-tilt-tip,.tpp-tilt-turn{animation:none}
+    .tpp-casement,.tpp-tilt-tip,.tpp-tilt-turn,.tpp-french-l,.tpp-french-r,
+    .tpp-bf-1,.tpp-bf-2,.tpp-bf-3,.tpp-bf-4{animation:none}
     .tpp-slide{transform:translateX(-60px)}
     .tpp-casement{transform:perspective(760px) rotateY(55deg)}
     .tpp-tilt-tip{transform:perspective(760px) rotateX(18deg)}
+    .tpp-french-l{transform:perspective(1100px) rotateY(45deg)}
+    .tpp-french-r{transform:perspective(1100px) rotateY(-45deg)}
     .tpp-breeze{opacity:.7}
   }
 </style>

@@ -1966,3 +1966,7 @@
     .post-body { font-size: 17px; }
     .post-body h2 { margin-top: 36px; }
     .post-card-date { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 6px; font-weight: 600; }
+
+/* Review link in nav */
+.nav-review-link{color:var(--gold-dark)!important;font-weight:600}
+.nav-review-link:hover{color:var(--gold)!important}

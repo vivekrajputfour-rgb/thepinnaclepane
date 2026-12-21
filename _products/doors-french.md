@@ -3,6 +3,8 @@ title: uPVC French Doors in Gurugram
 short_label: French Doors
 heading: uPVC French Doors
 permalink: /upvc-doors/french/
+animation: french
+animation_label: "French doors — two leaves swing open from the centre"
 category: door
 enquiry_product: French Doors
 price_from: 700
