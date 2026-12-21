@@ -46,6 +46,16 @@
             {% endfor %}
           </div>
         </div>
+        <div class="nav-dd">
+          <a href="{{ '/rooms/' | relative_url }}" class="nav-dd-top">Rooms <span class="nav-caret">▾</span></a>
+          <div class="nav-dd-menu">
+            <a href="{{ '/rooms/' | relative_url }}">Shop by Room</a>
+            <a href="{{ '/rooms/kitchen/' | relative_url }}">Kitchen</a>
+            <a href="{{ '/rooms/living-room/' | relative_url }}">Living Room</a>
+            <a href="{{ '/rooms/bedroom/' | relative_url }}">Bedroom</a>
+            <a href="{{ '/rooms/bathroom/' | relative_url }}">Bathroom</a>
+          </div>
+        </div>
         <a href="{{ '/upvc-windows-price-gurgaon/' | relative_url }}">Price Guide</a>
         <a href="{{ '/gallery/' | relative_url }}">Gallery</a>
         <a href="{{ '/areas/gurugram/' | relative_url }}">Areas</a>
@@ -66,6 +76,7 @@
     <a href="{{ '/' | relative_url }}" onclick="closeMobileMenu()">Home</a>
     <a href="{{ '/upvc-windows/' | relative_url }}" onclick="closeMobileMenu()">uPVC Windows</a>
     <a href="{{ '/upvc-doors/' | relative_url }}" onclick="closeMobileMenu()">uPVC Doors</a>
+    <a href="{{ '/rooms/' | relative_url }}" onclick="closeMobileMenu()">Shop by Room</a>
     <a href="{{ '/estimate/' | relative_url }}" onclick="closeMobileMenu()">Price Estimate</a>
     <a href="{{ '/upvc-windows-price-gurgaon/' | relative_url }}" onclick="closeMobileMenu()">Price Guide</a>
     <a href="{{ '/gallery/' | relative_url }}" onclick="closeMobileMenu()">Gallery</a>

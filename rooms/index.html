@@ -1,0 +1,56 @@
+---
+layout: default
+permalink: /rooms/
+title: "uPVC Windows & Doors by Room — Kitchen, Bedroom, Living Room, Bathroom"
+description: "Not sure which uPVC window or door suits each room? Room-by-room guides for Gurugram homes — kitchen, bedroom, living room and bathroom. Free home visit."
+heading: "Choose uPVC Windows & Doors by Room"
+---
+{% assign s = site.data.site %}
+<header class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span>›</span> <span class="current">Shop by Room</span></nav>
+    <h1>Choose uPVC Windows &amp; Doors by Room</h1>
+    <p class="page-hero-sub">Every room has different needs — ventilation, privacy, moisture, noise or a view. Here's what works best where, so you pick the right style for each space in your home.</p>
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container">
+    <div class="prod-cards">
+      <a class="prod-card" href="{{ '/rooms/kitchen/' | relative_url }}">
+        <div class="prod-card-img"><img src="{{ '/assets/gallery/sliding-window-kitchen.jpg' | relative_url }}" alt="uPVC sliding window in a kitchen" loading="lazy" width="400" height="300" /></div>
+        <div class="prod-card-body">
+          <h3>Kitchen</h3>
+          <p>Easy-clean, grease-resistant windows with strong ventilation over the counter and hob.</p>
+          <span class="prod-card-link">Kitchen windows &amp; doors →</span>
+        </div>
+      </a>
+      <a class="prod-card" href="{{ '/rooms/living-room/' | relative_url }}">
+        <div class="prod-card-img"><img src="{{ '/assets/gallery/sliding-window-living.jpg' | relative_url }}" alt="uPVC window in a living room" loading="lazy" width="400" height="300" /></div>
+        <div class="prod-card-body">
+          <h3>Living Room</h3>
+          <p>Big views, more light and noise control — sliding, French and slide &amp; fold options.</p>
+          <span class="prod-card-link">Living room windows &amp; doors →</span>
+        </div>
+      </a>
+      <a class="prod-card" href="{{ '/rooms/bedroom/' | relative_url }}">
+        <div class="prod-card-img"><img src="{{ '/assets/gallery/sliding-window-bedroom-wood.jpg' | relative_url }}" alt="Wood-finish uPVC window in a bedroom" loading="lazy" width="400" height="300" /></div>
+        <div class="prod-card-body">
+          <h3>Bedroom</h3>
+          <p>Quiet, dust-sealed and secure — double glazing and tilt &amp; turn for restful rooms.</p>
+          <span class="prod-card-link">Bedroom windows &amp; doors →</span>
+        </div>
+      </a>
+      <a class="prod-card" href="{{ '/rooms/bathroom/' | relative_url }}">
+        <div class="prod-card-img"><img src="{{ '/assets/gallery/awning-window-bathroom.jpg' | relative_url }}" alt="uPVC awning window in a bathroom" loading="lazy" width="400" height="300" /></div>
+        <div class="prod-card-body">
+          <h3>Bathroom</h3>
+          <p>Moisture-proof frames with privacy glass and ventilation that never rusts or rots.</p>
+          <span class="prod-card-link">Bathroom windows →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% include cta-band.html %}
