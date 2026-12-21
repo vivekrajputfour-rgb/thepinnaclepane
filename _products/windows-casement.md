@@ -3,6 +3,8 @@ title: uPVC Casement Windows in Gurugram
 short_label: Casement Windows
 heading: uPVC Casement Windows
 permalink: /upvc-windows/casement/
+animation: casement
+animation_label: "casement window — the side-hinged sash swings fully open"
 category: window
 enquiry_product: Casement Windows
 price_from: 700

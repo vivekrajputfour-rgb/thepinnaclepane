@@ -52,6 +52,66 @@
       </svg>
       {% endif %}
 
+      {% if include.type == "casement" %}
+      <svg class="tpp-anim-svg" viewBox="-120 -14 560 328" role="img" aria-label="Animation of a casement window: a side-hinged sash swings fully open and closes">
+        <defs data-vb="cas">
+          <linearGradient id="tppGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#cfe3f2"/><stop offset="55%" stop-color="#e9f2f9"/><stop offset="100%" stop-color="#d4e6f1"/>
+          </linearGradient>
+          <linearGradient id="tppFrame" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b8923a"/><stop offset="100%" stop-color="#8B6914"/>
+          </linearGradient>
+          <clipPath id="tppClipC"><rect x="46" y="46" width="328" height="208" rx="3"/></clipPath>
+        </defs>
+        <!-- outer frame -->
+        <rect x="24" y="30" width="372" height="240" rx="8" fill="#fbf8f1" stroke="url(#tppFrame)" stroke-width="10"/>
+        <!-- recessed opening revealed when sash swings out -->
+        <rect x="46" y="46" width="328" height="208" rx="3" fill="#eadfc6"/>
+        <g class="tpp-breeze tpp-breeze-c" fill="none" stroke="#8aa0b0" stroke-width="3" stroke-linecap="round" opacity="0">
+          <path d="M250 110 q22 -10 44 0" class="tpp-breeze-1"/>
+          <path d="M248 150 q26 -12 52 0" class="tpp-breeze-2"/>
+          <path d="M250 190 q22 -10 44 0" class="tpp-breeze-3"/>
+        </g>
+        <!-- hinge posts (left) -->
+        <circle cx="48" cy="70" r="4" fill="#6f540f"/><circle cx="48" cy="230" r="4" fill="#6f540f"/>
+        <!-- swinging sash, hinged on the left -->
+        <g class="tpp-casement">
+          <rect x="46" y="46" width="328" height="208" rx="3" fill="url(#tppGlass)"/>
+          <g clip-path="url(#tppClipC)"><rect class="tpp-sheen" x="-140" y="46" width="70" height="208" fill="#ffffff" opacity="0.38" transform="skewX(-18)"/></g>
+          <rect x="46" y="46" width="328" height="208" rx="3" fill="none" stroke="url(#tppFrame)" stroke-width="7"/>
+          <rect x="360" y="140" width="7" height="30" rx="3.5" fill="#6f540f"/>
+        </g>
+      </svg>
+      {% endif %}
+
+      {% if include.type == "tilt" %}
+      <svg class="tpp-anim-svg" viewBox="-120 -14 560 328" role="img" aria-label="Animation of a tilt and turn window: the sash tilts in from the top, then swings fully open">
+        <defs>
+          <linearGradient id="tppGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#cfe3f2"/><stop offset="55%" stop-color="#e9f2f9"/><stop offset="100%" stop-color="#d4e6f1"/>
+          </linearGradient>
+          <linearGradient id="tppFrame" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b8923a"/><stop offset="100%" stop-color="#8B6914"/>
+          </linearGradient>
+          <clipPath id="tppClipT"><rect x="46" y="46" width="328" height="208" rx="3"/></clipPath>
+        </defs>
+        <rect x="24" y="30" width="372" height="240" rx="8" fill="#fbf8f1" stroke="url(#tppFrame)" stroke-width="10"/>
+        <rect x="46" y="46" width="328" height="208" rx="3" fill="#eadfc6"/>
+        <!-- hinge posts: bottom (tilt) + left (turn) -->
+        <circle cx="48" cy="70" r="4" fill="#6f540f"/><circle cx="48" cy="230" r="4" fill="#6f540f"/>
+        <circle cx="70" cy="252" r="4" fill="#6f540f"/><circle cx="350" cy="252" r="4" fill="#6f540f"/>
+        <!-- outer group turns on the left hinge; inner group tilts on the bottom hinge -->
+        <g class="tpp-tilt-turn">
+          <g class="tpp-tilt-tip">
+            <rect x="46" y="46" width="328" height="208" rx="3" fill="url(#tppGlass)"/>
+            <g clip-path="url(#tppClipT)"><rect class="tpp-sheen" x="-140" y="46" width="70" height="208" fill="#ffffff" opacity="0.38" transform="skewX(-18)"/></g>
+            <rect x="46" y="46" width="328" height="208" rx="3" fill="none" stroke="url(#tppFrame)" stroke-width="7"/>
+            <rect x="360" y="140" width="7" height="30" rx="3.5" fill="#6f540f"/>
+          </g>
+        </g>
+      </svg>
+      {% endif %}
+
       <p class="tpp-anim-caption">Illustration — {{ include.label | default: "how this window operates" }}. Not an actual installation photo.</p>
     </div>
   </div>
@@ -85,9 +145,34 @@
   .tpp-breeze-3{animation:tppBreezeMove 1.8s ease-in-out infinite .6s}
   @keyframes tppBreezeMove{0%{transform:translateX(0);opacity:.2}50%{opacity:.9}100%{transform:translateX(26px);opacity:0}}
 
+  /* casement: side-hinged sash swings open on the left edge */
+  .tpp-casement{transform-box:fill-box;transform-origin:left center;animation:tppCasement 6s ease-in-out infinite}
+  @keyframes tppCasement{
+    0%,10%   {transform:perspective(1000px) rotateY(0deg)}
+    40%,60%  {transform:perspective(1000px) rotateY(58deg)}
+    90%,100% {transform:perspective(1000px) rotateY(0deg)}
+  }
+
+  /* tilt & turn: inner group tilts top-in, then outer group swings fully open */
+  .tpp-tilt-tip{transform-box:fill-box;transform-origin:bottom center;animation:tppTiltTip 9s ease-in-out infinite}
+  .tpp-tilt-turn{transform-box:fill-box;transform-origin:left center;animation:tppTiltTurn 9s ease-in-out infinite}
+  @keyframes tppTiltTip{
+    0%,6%    {transform:perspective(760px) rotateX(0deg)}
+    16%,30%  {transform:perspective(760px) rotateX(24deg)}
+    40%,100% {transform:perspective(760px) rotateX(0deg)}
+  }
+  @keyframes tppTiltTurn{
+    0%,46%   {transform:perspective(1000px) rotateY(0deg)}
+    66%,82%  {transform:perspective(1150px) rotateY(50deg)}
+    94%,100% {transform:perspective(1000px) rotateY(0deg)}
+  }
+
   @media (prefers-reduced-motion: reduce){
-    .tpp-slide,.tpp-sheen,.tpp-breeze,.tpp-breeze-1,.tpp-breeze-2,.tpp-breeze-3{animation:none}
+    .tpp-slide,.tpp-sheen,.tpp-breeze,.tpp-breeze-1,.tpp-breeze-2,.tpp-breeze-3,
+    .tpp-casement,.tpp-tilt-tip,.tpp-tilt-turn{animation:none}
     .tpp-slide{transform:translateX(-60px)}
+    .tpp-casement{transform:perspective(760px) rotateY(55deg)}
+    .tpp-tilt-tip{transform:perspective(760px) rotateX(18deg)}
     .tpp-breeze{opacity:.7}
   }
 </style>
