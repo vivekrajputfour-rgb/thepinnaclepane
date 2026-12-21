@@ -1,0 +1,132 @@
+media: assets/gallery
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: _posts
+    filename: '{year}-{month}-{day}-{primary}.md'
+    view:
+      fields: [title, date]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: short_title
+        label: Short title (for cards/nav)
+        type: string
+      - name: date
+        label: Date
+        type: date
+        required: true
+      - name: description
+        label: Meta description (for Google)
+        type: text
+        description: One or two sentences, ~155 characters, shown in search results.
+      - name: excerpt
+        label: Excerpt (card preview)
+        type: text
+      - name: image
+        label: Header image
+        type: image
+      - name: image_alt
+        label: Header image alt text
+        type: string
+      - name: permalink
+        label: URL path
+        type: string
+        pattern: '^/blog/[a-z0-9-]+/$'
+        description: 'e.g. /blog/your-post-slug/'
+      - name: layout
+        label: Layout
+        type: string
+        default: post
+        hidden: true
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: site
+    label: Site & business details
+    type: file
+    path: _data/site.yml
+    fields:
+      - name: business_name
+        label: Business name
+        type: string
+      - name: tagline
+        label: Tagline
+        type: string
+      - name: phone_display
+        label: Phone (display)
+        type: string
+      - name: phone_e164
+        label: Phone (digits only, for WhatsApp/call links)
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: hours_short
+        label: Hours (short)
+        type: string
+      - name: hours_long
+        label: Hours (long)
+        type: string
+      - name: catalogue_url
+        label: Catalogue URL
+        type: string
+      - name: warranty_years
+        label: Warranty (years)
+        type: number
+      - name: youtube_url
+        label: YouTube URL
+        type: string
+      - name: facebook_url
+        label: Facebook page URL
+        type: string
+        description: Paste your Facebook page link to show the icon in the footer.
+      - name: instagram_url
+        label: Instagram profile URL
+        type: string
+        description: Paste your Instagram link to show the icon in the footer.
+      - name: address
+        label: Address
+        type: object
+        fields:
+          - { name: line1, label: Line 1, type: string }
+          - { name: line2, label: Line 2, type: string }
+          - { name: city, label: City, type: string }
+          - { name: region, label: State, type: string }
+          - { name: postcode, label: Postcode, type: string }
+          - { name: country, label: Country code, type: string }
+      - name: geo
+        label: Geo coordinates
+        type: object
+        hidden: true
+        fields:
+          - { name: lat, label: Latitude, type: number }
+          - { name: lng, label: Longitude, type: number }
+      - name: map_embed
+        label: Google Maps embed URL
+        type: string
+        hidden: true
+      - name: areas_served
+        label: Areas served
+        type: string
+        list: true
+      - name: pricing
+        label: Calculator pricing
+        type: object
+        fields:
+          - { name: currency, label: Currency, type: string }
+          - { name: unit, label: Unit, type: string }
+          - { name: gst, label: GST, type: string }
+          - { name: retail_low, label: Retail low (₹/sq ft), type: number }
+          - { name: retail_high, label: Retail high (₹/sq ft), type: number }
+          - { name: bulk_threshold_units, label: Bulk threshold (units), type: number }
+          - { name: disclaimer, label: Disclaimer, type: text }
