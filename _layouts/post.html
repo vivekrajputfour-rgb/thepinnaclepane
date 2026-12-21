@@ -1,0 +1,27 @@
+---
+layout: default
+---
+{% assign s = site.data.site %}
+<header class="page-hero">
+  <div class="container container-narrow">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span>›</span> <a href="{{ '/blog/' | relative_url }}">Blog</a> <span>›</span> <span class="current">{{ page.short_title | default: page.title }}</span></nav>
+    <h1>{{ page.title }}</h1>
+    <p class="post-meta">{{ page.date | date: "%-d %B %Y" }} · By The Pinnacle Pane</p>
+  </div>
+</header>
+
+{% if page.image %}
+<div class="container container-narrow" style="margin-top:-24px;">
+  <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: page.title }}" class="post-hero-img" loading="eager" />
+</div>
+{% endif %}
+
+<section class="section-pad-sm">
+  <div class="container container-narrow page-content post-body">
+    {{ content }}
+    <hr style="margin:36px 0;border:none;border-top:1px solid var(--cream-dark);" />
+    <p><a href="{{ '/blog/' | relative_url }}">← Back to all articles</a></p>
+  </div>
+</section>
+
+{% include cta-band.html title="Thinking about new windows or doors?" text="Get a free home visit, honest advice and a written quote — no obligation." %}

@@ -1,0 +1,38 @@
+---
+layout: default
+permalink: /blog/
+title: "Blog — uPVC Windows & Doors Tips | The Pinnacle Pane"
+description: "Guides and advice on uPVC windows and doors for Gurugram & Delhi NCR homes — comparisons, buying tips, prices and maintenance from The Pinnacle Pane."
+heading: "Blog"
+---
+<header class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span>›</span> <span class="current">Blog</span></nav>
+    <h1>uPVC windows &amp; doors — guides &amp; tips</h1>
+    <p class="page-hero-sub">Honest advice for Gurugram and Delhi NCR homeowners — comparisons, buying tips, prices and care, from The Pinnacle Pane.</p>
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container">
+    {% if site.posts.size > 0 %}
+    <div class="prod-cards">
+      {% for post in site.posts %}
+      <a class="prod-card" href="{{ post.url | relative_url }}">
+        {% if post.image %}<div class="prod-card-img"><img src="{{ post.image | relative_url }}" alt="{{ post.image_alt | default: post.title }}" loading="lazy" /></div>{% endif %}
+        <div class="prod-card-body">
+          <div class="post-card-date">{{ post.date | date: "%-d %b %Y" }}</div>
+          <h3>{{ post.title }}</h3>
+          <p>{{ post.excerpt | default: post.description }}</p>
+          <span class="prod-card-link">Read article →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p style="text-align:center;color:var(--text-light);">New articles are coming soon. In the meantime, <a href="{{ '/contact/' | relative_url }}">book a free home visit</a>.</p>
+    {% endif %}
+  </div>
+</section>
+
+{% include cta-band.html %}
