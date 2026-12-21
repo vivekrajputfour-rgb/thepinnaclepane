@@ -1,0 +1,16 @@
+# Customer testimonial videos — shown on /testimonials/
+# Edit this in the browser editor: Pages CMS → "Testimonials" → Add an entry.
+# For each testimonial:
+#   youtube  = the YouTube link (or video ID). Upload the clip to YouTube first.
+#   name     = customer's name
+#   locality = area/society (e.g. "Sector 49, Gurugram") — optional
+#   quote    = a short line from them — optional
+#   date     = YYYY-MM-DD the video was published — optional (helps SEO)
+#
+# Example (remove the # and fill in a real link to use it):
+# - youtube: https://www.youtube.com/watch?v=XXXXXXXXXXX
+#   name: Rohit Sharma
+#   locality: Sector 49, Gurugram
+#   quote: Great quality windows and a smooth, professional installation.
+#   date: 2026-12-15
+[]

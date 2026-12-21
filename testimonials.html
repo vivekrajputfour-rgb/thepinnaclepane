@@ -1,0 +1,96 @@
+---
+layout: default
+permalink: /testimonials/
+title: "Customer Video Testimonials — The Pinnacle Pane, Gurugram"
+description: "Watch Gurugram & Delhi NCR homeowners talk about their Supreme Griham uPVC windows and doors supplied and installed by The Pinnacle Pane."
+heading: "Testimonials"
+---
+{% assign tlist = site.data.testimonials %}
+<header class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ '/' | relative_url }}">Home</a> <span>&rsaquo;</span> <span class="current">Testimonials</span></nav>
+    <h1>What our customers say</h1>
+    <p class="page-hero-sub">Real homeowners across Gurugram and Delhi NCR share their experience with our Supreme Griham uPVC windows and doors. Tap a video to play.</p>
+  </div>
+</header>
+
+<section class="section-pad">
+  <div class="container">
+    {% if tlist and tlist.size > 0 %}
+    <div class="testimonials-grid">
+      {% for t in tlist %}
+        {% assign yid = t.youtube | strip %}
+        {% if yid contains "youtu.be/" %}{% assign yid = yid | split: "youtu.be/" | last | split: "?" | first | split: "/" | first %}
+        {% elsif yid contains "watch?v=" %}{% assign yid = yid | split: "watch?v=" | last | split: "&" | first %}
+        {% elsif yid contains "/embed/" %}{% assign yid = yid | split: "/embed/" | last | split: "?" | first | split: "/" | first %}
+        {% elsif yid contains "/shorts/" %}{% assign yid = yid | split: "/shorts/" | last | split: "?" | first | split: "/" | first %}
+        {% endif %}
+      <figure class="testimonial-card">
+        <button type="button" class="testimonial-video" data-id="{{ yid }}" aria-label="Play video testimonial from {{ t.name | default: 'our customer' }}" onclick="tppPlayVideo(this)">
+          <img src="https://i.ytimg.com/vi/{{ yid }}/hqdefault.jpg" alt="Watch {{ t.name | default: 'customer' }}'s testimonial" loading="lazy" width="480" height="360" />
+          <span class="testimonial-play" aria-hidden="true">&#9654;</span>
+        </button>
+        <figcaption>
+          {% if t.quote and t.quote != "" %}<blockquote class="testimonial-quote">&ldquo;{{ t.quote }}&rdquo;</blockquote>{% endif %}
+          <div class="testimonial-meta">
+            {% if t.name and t.name != "" %}<span class="testimonial-name">{{ t.name }}</span>{% endif %}
+            {% if t.locality and t.locality != "" %}<span class="testimonial-loc">{{ t.locality }}</span>{% endif %}
+          </div>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="testimonials-empty">
+      <p>We're collecting video reviews from our happy customers — check back soon.</p>
+      <p>In the meantime, see our <a href="{{ '/gallery/' | relative_url }}">gallery</a>{% if site.data.site.review_url and site.data.site.review_url != "" %} or read our <a href="{{ '/review/' | relative_url }}">Google reviews</a>{% endif %}.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% if tlist and tlist.size > 0 %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "itemListElement": [
+    {% for t in tlist %}
+    {% assign yid = t.youtube | strip %}
+    {% if yid contains "youtu.be/" %}{% assign yid = yid | split: "youtu.be/" | last | split: "?" | first | split: "/" | first %}
+    {% elsif yid contains "watch?v=" %}{% assign yid = yid | split: "watch?v=" | last | split: "&" | first %}
+    {% elsif yid contains "/embed/" %}{% assign yid = yid | split: "/embed/" | last | split: "?" | first | split: "/" | first %}
+    {% elsif yid contains "/shorts/" %}{% assign yid = yid | split: "/shorts/" | last | split: "?" | first | split: "/" | first %}
+    {% endif %}
+    {
+      "@type": "ListItem",
+      "position": {{ forloop.index }},
+      "item": {
+        "@type": "VideoObject",
+        "name": {{ t.name | default: "Customer testimonial" | prepend: "uPVC testimonial — " | jsonify }},
+        "description": {{ t.quote | default: "A customer of The Pinnacle Pane shares their experience with our Supreme Griham uPVC windows and doors." | jsonify }},
+        "thumbnailUrl": "https://i.ytimg.com/vi/{{ yid }}/hqdefault.jpg",
+        "embedUrl": "https://www.youtube.com/embed/{{ yid }}"{% if t.date %},
+        "uploadDate": "{{ t.date | date: '%Y-%m-%d' }}"{% endif %}
+      }
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
+<script>
+function tppPlayVideo(btn){
+  var id = btn.getAttribute('data-id');
+  var ifr = document.createElement('iframe');
+  ifr.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+  ifr.title = 'Customer testimonial video';
+  ifr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+  ifr.setAttribute('allowfullscreen', '');
+  ifr.setAttribute('loading', 'lazy');
+  ifr.className = 'testimonial-iframe';
+  btn.parentNode.replaceChild(ifr, btn);
+}
+</script>
+{% endif %}
+
+{% include cta-band.html title="Want windows you'll love too?" text="Book a free home visit and we'll recommend the right uPVC windows and doors for your home." %}
