@@ -19,11 +19,13 @@ heading: "Gallery"
       <button class="gallery-filter-btn active" onclick="filterGallery('all', this)">All</button>
       <button class="gallery-filter-btn" onclick="filterGallery('windows', this)">Windows</button>
       <button class="gallery-filter-btn" onclick="filterGallery('doors', this)">Doors</button>
+      {% assign hasExhibition = false %}{% for g in site.data.gallery %}{% if g.cat == 'exhibition' %}{% assign hasExhibition = true %}{% endif %}{% endfor %}
+      {% if hasExhibition %}<button class="gallery-filter-btn" onclick="filterGallery('exhibition', this)">Exhibition</button>{% endif %}
     </div>
     <div class="gallery-grid">
       {% for g in site.data.gallery %}
       <div class="gallery-item" data-cat="{{ g.cat }}" data-index="{{ forloop.index0 }}" onclick="openGalleryLightbox({{ forloop.index0 }})">
-        <img src="{{ '/assets/gallery/' | append: g.file | relative_url }}" alt="{{ g.alt }}" loading="lazy" />
+        <img src="{{ g.image | relative_url }}" alt="{{ g.alt }}" loading="lazy" />
         <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
       </div>
       {% endfor %}
