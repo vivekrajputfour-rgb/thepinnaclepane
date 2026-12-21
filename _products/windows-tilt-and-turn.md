@@ -3,6 +3,8 @@ title: uPVC Tilt & Turn Windows in Gurugram
 short_label: Tilt & Turn Windows
 heading: uPVC Tilt & Turn Windows
 permalink: /upvc-windows/tilt-and-turn/
+animation: tilt
+animation_label: "tilt & turn — tilt in from the top to vent, or swing fully open"
 category: window
 enquiry_product: Tilt & Turn Windows
 price_from: 700
