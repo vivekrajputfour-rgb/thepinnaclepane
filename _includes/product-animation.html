@@ -1,0 +1,93 @@
+{% comment %}
+  Lightweight CSS/SVG "how it works" animation for a product page.
+  Usage: {% include product-animation.html type="sliding" label="3-track sliding window" %}
+  Pure SVG + CSS — no images, no JS. Respects prefers-reduced-motion.
+{% endcomment %}
+<section class="section-pad-sm section-cream">
+  <div class="container">
+    <div class="section-head"><div class="section-kicker">How it works</div><h2 class="section-title">See it in motion</h2></div>
+    <div class="tpp-anim-wrap">
+
+      {% if include.type == "sliding" %}
+      <svg class="tpp-anim-svg" viewBox="0 0 420 300" role="img" aria-label="Animation of a sliding window: one sash glides sideways to open and close">
+        <defs>
+          <linearGradient id="tppGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#cfe3f2"/><stop offset="55%" stop-color="#e9f2f9"/><stop offset="100%" stop-color="#d4e6f1"/>
+          </linearGradient>
+          <linearGradient id="tppFrame" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b8923a"/><stop offset="100%" stop-color="#8B6914"/>
+          </linearGradient>
+          <clipPath id="tppClipR"><rect x="212" y="46" width="166" height="208" rx="3"/></clipPath>
+          <clipPath id="tppClipL"><rect x="42" y="46" width="166" height="208" rx="3"/></clipPath>
+        </defs>
+
+        <!-- outer frame -->
+        <rect x="24" y="30" width="372" height="240" rx="8" fill="#fbf8f1" stroke="url(#tppFrame)" stroke-width="10"/>
+        <!-- track -->
+        <rect x="34" y="256" width="352" height="6" rx="3" fill="#e4d9bf"/>
+        <rect x="34" y="40" width="352" height="5" rx="2.5" fill="#efe7d2"/>
+
+        <!-- LEFT fixed sash -->
+        <g>
+          <rect x="42" y="46" width="166" height="208" rx="3" fill="url(#tppGlass)"/>
+          <g clip-path="url(#tppClipL)"><rect class="tpp-sheen" x="-120" y="46" width="60" height="208" fill="#ffffff" opacity="0.35" transform="skewX(-18)"/></g>
+          <rect x="42" y="46" width="166" height="208" rx="3" fill="none" stroke="url(#tppFrame)" stroke-width="7"/>
+        </g>
+
+        <!-- RIGHT sliding sash -->
+        <g class="tpp-slide">
+          <rect x="212" y="46" width="166" height="208" rx="3" fill="url(#tppGlass)"/>
+          <g clip-path="url(#tppClipR)"><rect class="tpp-sheen tpp-sheen-2" x="92" y="46" width="60" height="208" fill="#ffffff" opacity="0.4" transform="skewX(-18)"/></g>
+          <rect x="212" y="46" width="166" height="208" rx="3" fill="none" stroke="url(#tppFrame)" stroke-width="7"/>
+          <!-- handle -->
+          <rect x="218" y="140" width="7" height="30" rx="3.5" fill="#6f540f"/>
+        </g>
+
+        <!-- airflow hint (shows when open) -->
+        <g class="tpp-breeze" fill="none" stroke="#8aa0b0" stroke-width="3" stroke-linecap="round" opacity="0">
+          <path d="M250 110 q22 -10 44 0" class="tpp-breeze-1"/>
+          <path d="M248 150 q26 -12 52 0" class="tpp-breeze-2"/>
+          <path d="M250 190 q22 -10 44 0" class="tpp-breeze-3"/>
+        </g>
+      </svg>
+      {% endif %}
+
+      <p class="tpp-anim-caption">Illustration — {{ include.label | default: "how this window operates" }}. Not an actual installation photo.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tpp-anim-wrap{max-width:520px;margin:0 auto;text-align:center}
+  .tpp-anim-svg{width:100%;height:auto;filter:drop-shadow(0 14px 30px rgba(80,60,10,0.12))}
+  .tpp-anim-caption{margin-top:14px;font-size:12.5px;color:var(--text-light);letter-spacing:.3px}
+
+  /* sliding sash: glide open (left), pause, glide closed */
+  .tpp-slide{animation:tppSlide 6s ease-in-out infinite}
+  @keyframes tppSlide{
+    0%,8%   {transform:translateX(0)}
+    38%,62% {transform:translateX(-154px)}
+    92%,100%{transform:translateX(0)}
+  }
+  /* glass sheen sweeps */
+  .tpp-sheen{animation:tppSheen 6s ease-in-out infinite}
+  .tpp-sheen-2{animation-delay:.6s}
+  @keyframes tppSheen{
+    0%{transform:skewX(-18deg) translateX(0)}
+    45%{transform:skewX(-18deg) translateX(190px)}
+    100%{transform:skewX(-18deg) translateX(190px)}
+  }
+  /* airflow appears while the window is open */
+  .tpp-breeze{animation:tppBreezeShow 6s ease-in-out infinite}
+  @keyframes tppBreezeShow{0%,20%{opacity:0}42%,58%{opacity:.9}80%,100%{opacity:0}}
+  .tpp-breeze-1{animation:tppBreezeMove 1.8s ease-in-out infinite}
+  .tpp-breeze-2{animation:tppBreezeMove 1.8s ease-in-out infinite .3s}
+  .tpp-breeze-3{animation:tppBreezeMove 1.8s ease-in-out infinite .6s}
+  @keyframes tppBreezeMove{0%{transform:translateX(0);opacity:.2}50%{opacity:.9}100%{transform:translateX(26px);opacity:0}}
+
+  @media (prefers-reduced-motion: reduce){
+    .tpp-slide,.tpp-sheen,.tpp-breeze,.tpp-breeze-1,.tpp-breeze-2,.tpp-breeze-3{animation:none}
+    .tpp-slide{transform:translateX(-60px)}
+    .tpp-breeze{opacity:.7}
+  }
+</style>
