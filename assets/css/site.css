@@ -231,7 +231,8 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 36px;
+      gap: 32px;
+      margin: 0 clamp(20px, 2.4vw, 48px);
     }
     .nav-links a {
       font-size: 13px;
@@ -456,12 +457,16 @@
       font-size: 13px;
     }
     .hero-actions .btn-outline {
-      color: var(--gold-light);
+      background: rgba(26, 21, 8, 0.55);
+      color: #fff;
       border-color: var(--gold-light);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
     }
     .hero-actions .btn-outline:hover {
       background: var(--gold-light);
       color: var(--text-dark);
+      border-color: var(--gold-light);
     }
     .hero-stats {
       display: flex;
