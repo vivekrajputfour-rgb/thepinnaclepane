@@ -33,6 +33,8 @@ layout: default
   </div>
 </section>
 
+{% if page.animation %}{% include product-animation.html type=page.animation label=page.animation_label %}{% endif %}
+
 {% if page.features %}
 <section class="section-pad-sm section-cream">
   <div class="container">

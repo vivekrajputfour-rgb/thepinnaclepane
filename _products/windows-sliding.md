@@ -3,6 +3,8 @@ title: uPVC Sliding Windows in Gurugram
 short_label: Sliding Windows
 heading: uPVC Sliding Windows
 permalink: /upvc-windows/sliding/
+animation: sliding
+animation_label: "3-track sliding window — one sash glides sideways to open"
 category: window
 enquiry_product: Sliding Windows
 price_from: 700
