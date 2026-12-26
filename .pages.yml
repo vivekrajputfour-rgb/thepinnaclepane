@@ -22,6 +22,31 @@ content:
         default: windows
         options:
           values: [windows, doors, exhibition]
+  - name: testimonials
+    label: Testimonials
+    type: file
+    path: _data/testimonials.yml
+    list: true
+    fields:
+      - name: youtube
+        label: YouTube link
+        type: string
+        required: true
+        description: Upload the clip to YouTube, then paste its link here (e.g. https://youtu.be/XXXXXXXXXXX).
+      - name: name
+        label: Customer name
+        type: string
+      - name: locality
+        label: Area / society
+        type: string
+        description: e.g. Sector 49, Gurugram
+      - name: quote
+        label: Short quote
+        type: text
+      - name: date
+        label: Video date
+        type: date
+        description: When the video was published (helps Google) — optional.
   - name: posts
     label: Blog posts
     type: collection
