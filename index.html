@@ -549,6 +549,47 @@ permalink: /
   </section>
 
   <!-- ============================================================
+       HEAR THE DIFFERENCE — tap-to-play video (AI illustration)
+       HOW TO UPDATE: replace assets/video/quieter-homes.mp4 + poster
+       ============================================================ -->
+  <section class="htd section-pad" id="hear-the-difference">
+    <div class="container">
+      <div class="text-center fade-in">
+        <span class="section-label" style="color:var(--gold)">See &amp; Hear It</span>
+        <div class="ornament"><div class="ornament-diamond"></div></div>
+        <h2 class="section-title" style="color:var(--cream)">Hear the difference</h2>
+        <p class="section-subtitle" style="margin:16px auto 0;color:rgba(250,247,240,0.65);">
+          A loud wedding baraat outside, a student who can't focus — then the window closes. Turn your sound on and tap play.
+        </p>
+      </div>
+      <div class="htd-stage fade-in">
+        <div class="htd-player" id="htdPlayer">
+          <video id="htdVideo" class="htd-video" playsinline preload="none"
+                 poster="{{ '/assets/video/quieter-homes-poster.jpg' | relative_url }}">
+            <source src="{{ '/assets/video/quieter-homes.mp4' | relative_url }}" type="video/mp4" />
+          </video>
+          <button type="button" class="htd-play" id="htdPlay" aria-label="Play video with sound">
+            <span class="htd-play-ico" aria-hidden="true">►</span>
+            <span class="htd-play-txt">Tap to play with sound</span>
+          </button>
+          <span class="htd-badge" aria-hidden="true">🔊 Sound on</span>
+          <div class="htd-end" id="htdEnd" hidden>
+            <div class="htd-end-inner">
+              <div class="htd-end-title">Quieter homes, with Supreme uPVC.</div>
+              <div class="htd-end-actions">
+                <a class="btn btn-gold" href="{{ '/estimate/' | relative_url }}">Get a Price Estimate</a>
+                <a class="btn btn-outline" style="color:var(--gold-light);border-color:var(--gold);" href="https://wa.me/{{ site.data.site.phone_e164 }}?text=Hi%2C%20I%20saw%20the%20video%20on%20your%20site%20and%20want%20quieter%20uPVC%20windows." target="_blank" rel="noopener">WhatsApp Us</a>
+              </div>
+              <button type="button" class="htd-replay" id="htdReplay">↺ Replay</button>
+            </div>
+          </div>
+          <span class="htd-illus">AI illustration — not an actual recording</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
        QUICK ESTIMATE CARD — two taps, then opens /estimate/ prefilled
        (prices are only shown on /estimate/ after name + phone)
        ============================================================ -->
