@@ -95,10 +95,17 @@ heading: "Price Estimate Calculator"
     gtag('event', 'calculator_start', {});
     document.getElementById('calcGate').style.display = 'none';
     document.getElementById('calcMain').style.display = 'block';
-    if (!document.querySelector('.calc-row')) calcAddRow();
+    if (!document.querySelector('.calc-row')) calcAddRow(calcPrefill());
   }
 
-  function calcAddRow() {
+  // Prefill from the home page quick-estimate card: /estimate/?p=Sliding%20Windows&w=5&h=4&q=1
+  function calcPrefill() {
+    var q = new URLSearchParams(location.search);
+    if (!q.get('p') && !q.get('w')) return null;
+    return { p: q.get('p'), w: q.get('w'), h: q.get('h'), q: q.get('q') };
+  }
+
+  function calcAddRow(pre) {
     var opts = TPP_PRODUCTS.map(function(p){ return '<option>'+p+'</option>'; }).join('');
     var row = document.createElement('div');
     row.className = 'calc-row';
@@ -109,6 +116,12 @@ heading: "Price Estimate Calculator"
       '<div><label>Qty</label><input type="number" class="calc-q" min="1" step="1" value="1"></div>' +
       '<button class="calc-remove" title="Remove" onclick="this.parentNode.remove()">✕</button>';
     document.getElementById('calcRows').appendChild(row);
+    if (pre) {
+      if (pre.p && TPP_PRODUCTS.indexOf(pre.p) > -1) row.querySelector('.calc-product').value = pre.p;
+      if (pre.w) row.querySelector('.calc-w').value = pre.w;
+      if (pre.h) row.querySelector('.calc-h').value = pre.h;
+      if (pre.q) row.querySelector('.calc-q').value = pre.q;
+    }
   }
 
   function calcCollect() {

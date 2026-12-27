@@ -46,6 +46,11 @@ permalink: /
           designed for Indian homes. Serving Gurugram & Delhi NCR with
           free home visits, expert installation & 20-year warranty.
         </p>
+        <ul class="hero-chips" aria-label="Why customers choose us">
+          <li>✓ Free home visit</li>
+          <li>✓ 20-year warranty</li>
+          <li>✓ Reply within 2 hours</li>
+        </ul>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-gold">
             📋 Get Free Quote
@@ -116,6 +121,35 @@ permalink: /
       <div class="trust-dot"></div>
     </div>
   </div>
+
+  <!-- ============================================================
+       "WHAT BRINGS YOU HERE?" — quick routes for each kind of visitor
+       ============================================================ -->
+  <section class="journey section-pad-sm" id="start">
+    <div class="container">
+      <div class="text-center fade-in">
+        <span class="section-label">Begin Your Journey</span>
+        <h2 class="section-title journey-title">What brings you here?</h2>
+      </div>
+      <div class="journey-cards">
+        <a class="journey-card fade-in" href="{{ '/estimate/' | relative_url }}">
+          <span class="journey-icon" aria-hidden="true">🏠</span>
+          <span class="journey-body"><strong>New home or renovation</strong><span>Get a price range in about a minute</span></span>
+          <span class="journey-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="journey-card fade-in" href="{{ '/architects-builders/' | relative_url }}">
+          <span class="journey-icon" aria-hidden="true">📐</span>
+          <span class="journey-body"><strong>Architect or builder</strong><span>Project pricing, specs and bulk supply</span></span>
+          <span class="journey-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="journey-card fade-in" href="#products">
+          <span class="journey-icon" aria-hidden="true">👀</span>
+          <span class="journey-body"><strong>Just exploring</strong><span>Browse windows, doors and finishes</span></span>
+          <span class="journey-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
   <!-- ============================================================
        ABOUT SECTION
@@ -467,6 +501,59 @@ permalink: /
       </div>
     </div>
   </section>
+
+  <!-- ============================================================
+       QUICK ESTIMATE CARD — two taps, then opens /estimate/ prefilled
+       (prices are only shown on /estimate/ after name + phone)
+       ============================================================ -->
+  <section class="quick-est section-pad-sm" id="quick-estimate">
+    <div class="container">
+      <div class="quick-est-card fade-in">
+        <div class="quick-est-head">
+          <span class="section-label">Quick Estimate</span>
+          <h2 class="quick-est-title">What will it cost?</h2>
+          <p>Two quick taps, then see your price range. GST and installation included.</p>
+        </div>
+        <div class="quick-est-step">
+          <div class="quick-est-label">1. What do you need?</div>
+          <div class="qe-chips" data-qe="p">
+            <button type="button" class="qe-chip is-on" data-v="Sliding Windows">Sliding window</button>
+            <button type="button" class="qe-chip" data-v="Casement Windows">Casement window</button>
+            <button type="button" class="qe-chip" data-v="Sliding Doors">Sliding door</button>
+            <button type="button" class="qe-chip" data-v="French Doors">French door</button>
+            <button type="button" class="qe-chip" data-v="Slide &amp; Fold Doors">Slide &amp; fold door</button>
+          </div>
+        </div>
+        <div class="quick-est-step">
+          <div class="quick-est-label">2. Roughly how big?</div>
+          <div class="qe-chips" data-qe="size">
+            <button type="button" class="qe-chip" data-v="4x3">Small <small>4 × 3 ft</small></button>
+            <button type="button" class="qe-chip is-on" data-v="5x4">Standard <small>5 × 4 ft</small></button>
+            <button type="button" class="qe-chip" data-v="6x7">Large / door <small>6 × 7 ft</small></button>
+          </div>
+        </div>
+        <a class="btn btn-gold quick-est-go" id="qeGo" href="{{ '/estimate/' | relative_url }}?p=Sliding%20Windows&amp;w=5&amp;h=4&amp;q=1">See my price range →</a>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function () {
+    var go = document.getElementById('qeGo'); if (!go) return;
+    var base = go.getAttribute('href').split('?')[0];
+    function sync() {
+      var p = document.querySelector('[data-qe="p"] .is-on').getAttribute('data-v');
+      var sz = document.querySelector('[data-qe="size"] .is-on').getAttribute('data-v').split('x');
+      go.href = base + '?p=' + encodeURIComponent(p) + '&w=' + sz[0] + '&h=' + sz[1] + '&q=1';
+    }
+    document.querySelectorAll('.qe-chips').forEach(function (g) {
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('.qe-chip'); if (!b) return;
+        g.querySelectorAll('.qe-chip').forEach(function (x) { x.classList.toggle('is-on', x === b); });
+        sync();
+      });
+    });
+  })();
+  </script>
 
   <!-- ============================================================
        PROCESS SECTION
@@ -933,72 +1020,8 @@ permalink: /
           </div>
         </div>
 
-        <!-- CONTACT FORM -->
-        <div class="contact-form-wrap fade-in" style="transition-delay:0.2s">
-          <div class="contact-form-title">Send Us a Message</div>
-          <div class="form-row">
-            <div class="form-group">
-              <label class="form-label" for="fname">Your Name *</label>
-              <input class="form-input" type="text" id="fname" placeholder="Rahul Sharma" required />
-            </div>
-            <div class="form-group">
-              <label class="form-label" for="fphone">Phone / WhatsApp *</label>
-              <input class="form-input" type="tel" id="fphone" placeholder="+91 98765 43210" required />
-            </div>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="femail">Email Address</label>
-            <input class="form-input" type="email" id="femail" placeholder="rahul@example.com" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="flocation">Your Location</label>
-            <input class="form-input" type="text" id="flocation" placeholder="e.g. DLF Phase 3, Gurugram" />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="fproduct">I'm Interested In</label>
-            <select class="form-select" id="fproduct">
-              <option value="">Select Product...</option>
-              <option>Slider Windows</option>
-              <option>Casement Windows</option>
-              <option>Tilt & Turn Windows</option>
-              <option>Fixed / Picture Windows</option>
-              <option>Sliding Doors</option>
-              <option>Casement Doors</option>
-              <option>Slide & Fold Doors</option>
-              <option>French Doors</option>
-              <option>Glass & Accessories</option>
-              <option>Smart Lock & Automation</option>
-              <option>Complete Home — Doors & Windows</option>
-              <option>Not Sure — Need Consultation</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="fmessage">Additional Details</label>
-            <textarea class="form-textarea" id="fmessage" placeholder="Number of windows/doors, apartment or independent house, preferred timeline, any specific requirements..."></textarea>
-          </div>
-          <!-- Spam trap: real visitors never see or fill this -->
-          <div class="form-hp" aria-hidden="true">
-            <label for="fwebsite">Website</label>
-            <input type="text" id="fwebsite" tabindex="-1" autocomplete="off" />
-          </div>
-          <!-- Saves the enquiry (if leadEndpoint is set) and opens WhatsApp -->
-          <button class="form-submit" onclick="submitToWhatsApp()">
-            Send Enquiry via WhatsApp →
-          </button>
-          <!-- Only shown when leadEndpoint is set: saves the enquiry without WhatsApp -->
-          <button class="form-submit-alt js-callback-btn" id="callbackBtn" style="display:none;" onclick="requestCallback()">
-            No WhatsApp? Request a Call Back
-          </button>
-          <div class="form-note">
-            Your details go directly to Karan Singh. We respond within 2 hours. See our <a href="/privacy/">privacy policy</a>.
-          </div>
-          <div class="form-success" id="formSuccess">
-            ✅ Redirecting to WhatsApp... If it didn't open, <a href="https://wa.me/919268242050" target="_blank">click here</a>.
-          </div>
-          <div class="form-success" id="callbackSuccess">
-            ✅ Thank you! Karan will call you back within 2 hours (Mon–Sat, 9 AM – 7 PM).
-          </div>
-        </div>
+        <!-- CONTACT FORM (shared with other pages: _includes/enquiry-form.html) -->
+        {% include enquiry-form.html heading="Send Us a Message" %}
       </div>
     </div>
   </section>

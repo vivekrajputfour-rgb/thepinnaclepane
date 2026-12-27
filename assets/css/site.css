@@ -2066,3 +2066,84 @@ body.menu-open { overflow: hidden; }
 }
 body.menu-open .call-float, body.menu-open .whatsapp-float, body.menu-open .back-top { display: none; }
 @media (max-width: 768px) { .why-grid > * { min-width: 0; } }
+
+/* ============================================================
+   MOBILE EXPERIENCE — Update 2
+   Hero chips, journey picker, quick estimate, short form
+   ============================================================ */
+.hero-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; padding: 0; }
+.hero-chips li {
+  font-size: 12.5px; letter-spacing: .3px; color: #fff;
+  padding: 7px 12px; border-radius: 999px;
+  background: rgba(255,255,255,0.10); border: 1px solid rgba(232,201,122,0.45);
+  backdrop-filter: blur(4px);
+}
+
+.journey { background: var(--cream); }
+.journey-title { margin-top: 6px; }
+.journey-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 32px; }
+.journey-card {
+  display: flex; align-items: center; gap: 16px; padding: 22px 22px;
+  background: #fff; border: 1px solid var(--cream-mid); border-radius: 16px;
+  box-shadow: 0 6px 22px rgba(26,21,8,0.05); color: var(--text-dark);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.journey-card:hover { transform: translateY(-3px); border-color: rgba(201,168,76,0.6); box-shadow: 0 12px 30px rgba(139,105,20,0.12); }
+.journey-card:active { transform: scale(0.98); }
+.journey-icon { flex: 0 0 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; background: linear-gradient(135deg, rgba(201,168,76,0.18), rgba(232,201,122,0.08)); }
+.journey-body { display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.journey-body strong { font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.journey-body span { font-size: 13px; color: var(--text-light); }
+.journey-arrow { color: var(--gold-dark); font-size: 20px; }
+
+.quick-est { background: var(--cream); }
+.quick-est-card {
+  max-width: 760px; margin: 0 auto; padding: 36px 36px 32px; border-radius: 20px;
+  background: linear-gradient(160deg, #1A1508, #2b2310); color: var(--cream);
+  border: 1px solid rgba(201,168,76,0.35); box-shadow: 0 20px 50px rgba(26,21,8,0.25);
+}
+.quick-est-title { font-family: var(--font-display); font-size: 34px; font-weight: 500; color: var(--cream); margin: 6px 0 6px; }
+.quick-est-head p { color: rgba(250,247,240,0.65); font-size: 14px; margin: 0 0 22px; }
+.quick-est-step { margin-bottom: 20px; }
+.quick-est-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 10px; }
+.qe-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.qe-chip {
+  font-family: inherit; font-size: 14px; color: var(--cream); cursor: pointer;
+  padding: 10px 14px; border-radius: 999px; background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(232,201,122,0.3); transition: all .2s ease;
+}
+.qe-chip small { color: rgba(250,247,240,0.55); margin-left: 4px; font-size: 12px; }
+.qe-chip.is-on { background: linear-gradient(135deg, var(--gold-dark), var(--gold)); border-color: transparent; color: #fff; }
+.qe-chip.is-on small { color: rgba(255,255,255,0.85); }
+.quick-est-go { width: 100%; justify-content: center; margin-top: 6px; }
+
+/* Short enquiry form: optional fields tucked away */
+.form-more { margin: 2px 0 18px; }
+.form-more > summary {
+  cursor: pointer; list-style: none; font-size: 14px; font-weight: 600; color: var(--gold-dark);
+  padding: 10px 0; user-select: none;
+}
+.form-more > summary::-webkit-details-marker { display: none; }
+.form-more > summary span { font-weight: 400; color: var(--text-light); }
+.form-more[open] > summary { margin-bottom: 10px; }
+
+@media (max-width: 768px) {
+  .top-bar { display: none; }
+  .hero-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .hero-stat-num { font-size: 22px !important; }
+  .hero-stat-label { font-size: 10px !important; line-height: 1.3; }
+  .journey-cards { grid-template-columns: 1fr; gap: 10px; margin-top: 20px; }
+  .journey-card { padding: 16px; }
+  .journey-body strong { font-size: 18px; }
+  .quick-est-card { padding: 26px 20px 22px; border-radius: 16px; }
+  .quick-est-title { font-size: 28px; }
+  /* Contact: form first, compact details below */
+  .contact .text-center.fade-in { margin-bottom: 28px !important; }
+  .contact-grid { display: flex !important; flex-direction: column-reverse; gap: 28px; }
+  .contact-grid > .fade-in:first-child { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .contact-grid > .fade-in:first-child .contact-detail { margin: 0; gap: 10px; align-items: flex-start; }
+  .contact-grid > .fade-in:first-child .contact-detail-icon { width: 34px; height: 34px; font-size: 15px; flex: 0 0 34px; }
+  .contact-grid > .fade-in:first-child .contact-detail-value { font-size: 13px; line-height: 1.5; word-break: break-word; }
+  .contact-grid > .fade-in:first-child .map-wrap { grid-column: 1 / -1; height: 200px; margin-top: 4px; }
+  .contact-grid > .fade-in:first-child .map-wrap iframe { height: 200px; }
+}

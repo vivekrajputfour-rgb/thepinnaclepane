@@ -10,38 +10,41 @@
   <div class="form-row">
     <div class="form-group">
       <label class="form-label" for="fname">Your Name *</label>
-      <input class="form-input" type="text" id="fname" placeholder="Rahul Sharma" required />
+      <input class="form-input" type="text" id="fname" placeholder="Rahul Sharma" autocomplete="name" required />
     </div>
     <div class="form-group">
       <label class="form-label" for="fphone">Phone / WhatsApp *</label>
-      <input class="form-input" type="tel" id="fphone" placeholder="+91 98765 43210" required />
+      <input class="form-input" type="tel" id="fphone" placeholder="+91 98765 43210" autocomplete="tel" inputmode="tel" required />
     </div>
   </div>
   <div class="form-group">
-    <label class="form-label" for="femail">Email Address</label>
-    <input class="form-input" type="email" id="femail" placeholder="rahul@example.com" />
+    <label class="form-label" for="flocation">Your Location *</label>
+    <input class="form-input" type="text" id="flocation" placeholder="e.g. DLF Phase 3, Gurugram" autocomplete="address-level2" required />
   </div>
-  <div class="form-group">
-    <label class="form-label" for="flocation">Your Location</label>
-    <input class="form-input" type="text" id="flocation" placeholder="e.g. DLF Phase 3, Gurugram" />
-  </div>
-  <div class="form-group">
-    <label class="form-label" for="fproduct">I'm Interested In</label>
-    <select class="form-select" id="fproduct">
-      <option value=""{% unless include.product %} selected{% endunless %}>Select Product...</option>
-      {% for p in site.data.products.windows %}<option{% if include.product == p.label %} selected{% endif %}>{{ p.label }}</option>{% endfor %}
-      {% for p in site.data.products.doors %}<option{% if include.product == p.label %} selected{% endif %}>{{ p.label }}</option>{% endfor %}
-      <option{% if include.product == "Smart Lock & Automation" %} selected{% endif %}>Smart Lock &amp; Automation</option>
-      <option{% if include.product == "Glass & Accessories" %} selected{% endif %}>Glass &amp; Accessories</option>
-      <option{% if include.product == "Complete Home — Doors & Windows" %} selected{% endif %}>Complete Home — Doors &amp; Windows</option>
-      <option{% if include.product == "Bulk / Project Order (10+ units)" %} selected{% endif %}>Bulk / Project Order (10+ units)</option>
-      <option>Not Sure — Need Consultation</option>
-    </select>
-  </div>
-  <div class="form-group">
-    <label class="form-label" for="fmessage">Additional Details</label>
-    <textarea class="form-textarea" id="fmessage" placeholder="Number of windows/doors, apartment or independent house, preferred timeline, any specific requirements..."></textarea>
-  </div>
+  <details class="form-more"{% if include.open_details %} open{% endif %}>
+    <summary>+ Add more details <span>(optional)</span></summary>
+    <div class="form-group">
+      <label class="form-label" for="fproduct">I'm Interested In</label>
+      <select class="form-select" id="fproduct">
+        <option value=""{% unless include.product %} selected{% endunless %}>Select Product...</option>
+        {% for p in site.data.products.windows %}<option{% if include.product == p.label %} selected{% endif %}>{{ p.label }}</option>{% endfor %}
+        {% for p in site.data.products.doors %}<option{% if include.product == p.label %} selected{% endif %}>{{ p.label }}</option>{% endfor %}
+        <option{% if include.product == "Smart Lock & Automation" %} selected{% endif %}>Smart Lock &amp; Automation</option>
+        <option{% if include.product == "Glass & Accessories" %} selected{% endif %}>Glass &amp; Accessories</option>
+        <option{% if include.product == "Complete Home — Doors & Windows" %} selected{% endif %}>Complete Home — Doors &amp; Windows</option>
+        <option{% if include.product == "Bulk / Project Order (10+ units)" %} selected{% endif %}>Bulk / Project Order (10+ units)</option>
+        <option>Not Sure — Need Consultation</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="femail">Email Address</label>
+      <input class="form-input" type="email" id="femail" placeholder="rahul@example.com" autocomplete="email" />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="fmessage">Additional Details</label>
+      <textarea class="form-textarea" id="fmessage" placeholder="Number of windows/doors, apartment or independent house, preferred timeline, any specific requirements..."></textarea>
+    </div>
+  </details>
   <!-- Spam trap: real visitors never see or fill this -->
   <div class="form-hp" aria-hidden="true">
     <label for="fwebsite">Website</label>
