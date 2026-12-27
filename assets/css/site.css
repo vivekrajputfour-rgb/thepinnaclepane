@@ -2238,3 +2238,50 @@ body.menu-open .call-float, body.menu-open .whatsapp-float, body.menu-open .back
 @media (prefers-reduced-motion: reduce) {
   .tpp-sheet-panel, .tpp-sheet-backdrop { transition: none; }
 }
+
+/* ============================================================
+   HEAR THE DIFFERENCE — tap-to-play video section
+   ============================================================ */
+.htd { background: linear-gradient(160deg, #1A1508, #2b2310); }
+.htd-stage { margin-top: 36px; display: flex; justify-content: center; }
+.htd-player {
+  position: relative; width: 100%; max-width: 380px; aspect-ratio: 9 / 16;
+  border-radius: 20px; overflow: hidden; background: #000;
+  border: 1px solid rgba(201,168,76,0.4); box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+}
+.htd-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.htd-play {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: linear-gradient(180deg, rgba(10,8,3,0.15), rgba(10,8,3,0.45));
+  color: #fff; font-family: var(--font-body); transition: opacity .25s ease;
+}
+.htd-play-ico {
+  width: 76px; height: 76px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 28px; padding-left: 6px; color: #1A1508;
+  background: rgba(201,168,76,0.96); box-shadow: 0 8px 26px rgba(0,0,0,0.4);
+  transition: transform .2s ease;
+}
+.htd-play:hover .htd-play-ico { transform: scale(1.08); }
+.htd-play-txt { font-size: 14px; letter-spacing: .5px; font-weight: 600; text-shadow: 0 1px 6px rgba(0,0,0,0.5); }
+.htd-player.playing .htd-play { opacity: 0; pointer-events: none; }
+.htd-badge {
+  position: absolute; top: 12px; right: 12px; z-index: 3;
+  font-size: 11px; letter-spacing: .5px; color: #fff; padding: 6px 10px; border-radius: 999px;
+  background: rgba(26,21,8,0.6); backdrop-filter: blur(3px);
+}
+.htd-player.playing .htd-badge { display: none; }
+.htd-illus {
+  position: absolute; left: 10px; bottom: 10px; z-index: 3;
+  font-size: 10.5px; color: rgba(255,255,255,0.8); padding: 4px 9px; border-radius: 6px;
+  background: rgba(10,8,3,0.5); backdrop-filter: blur(2px);
+}
+.htd-end[hidden] { display: none; }
+.htd-end { position: absolute; inset: 0; z-index: 4; display: flex; align-items: flex-end;
+  background: linear-gradient(180deg, rgba(10,8,3,0) 30%, rgba(10,8,3,0.82)); }
+.htd-end-inner { width: 100%; padding: 22px 20px 24px; text-align: center; }
+.htd-end-title { font-family: var(--font-display); font-size: 24px; color: var(--cream); margin-bottom: 14px; line-height: 1.25; }
+.htd-end-actions { display: flex; flex-direction: column; gap: 10px; }
+.htd-end-actions .btn { width: 100%; justify-content: center; }
+.htd-replay { margin-top: 12px; background: none; border: 0; color: rgba(250,247,240,0.7); font-family: var(--font-body); font-size: 13px; cursor: pointer; }
+@media (max-width: 480px) { .htd-player { max-width: 320px; } .htd-end-title { font-size: 21px; } }

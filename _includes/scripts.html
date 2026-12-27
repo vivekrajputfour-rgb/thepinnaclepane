@@ -99,6 +99,34 @@
     els.forEach(function (e) { io.observe(e); });
   })();
 
+  // "Hear the difference" — tap to play with sound, show CTA at the end
+  (function () {
+    var player = document.getElementById('htdPlayer'); if (!player) return;
+    var v = document.getElementById('htdVideo');
+    var playBtn = document.getElementById('htdPlay');
+    var endCard = document.getElementById('htdEnd');
+    var replay = document.getElementById('htdReplay');
+    function start() {
+      endCard.hidden = true; player.classList.add('playing');
+      v.currentTime = 0; v.muted = false; v.volume = 1;
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function () { v.muted = true; v.play(); }); // fallback if sound is blocked
+      if (typeof window.gtag === 'function') window.gtag('event', 'htd_play', {});
+    }
+    playBtn.addEventListener('click', start);
+    if (replay) replay.addEventListener('click', start);
+    v.addEventListener('ended', function () {
+      player.classList.remove('playing'); endCard.hidden = false;
+      if (typeof window.gtag === 'function') window.gtag('event', 'htd_complete', {});
+    });
+    // Pause if scrolled away while playing
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (!e.isIntersecting && !v.paused) v.pause(); });
+      }, { threshold: 0.4 }).observe(player);
+    }
+  })();
+
   // Mobile swipe rows: thin progress bar under each row
   document.querySelectorAll('.m-swipe').forEach(function (row) {
     var bar = document.createElement('div');
