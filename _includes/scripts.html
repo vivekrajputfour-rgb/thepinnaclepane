@@ -45,7 +45,7 @@
     var method = a.href.indexOf('tel:') === 0 ? 'call' : 'whatsapp';
     var where = a.classList.contains('call-float') || a.classList.contains('whatsapp-float') ? 'floating_button'
               : (a.closest('.mobile-menu') ? 'mobile_menu' : 'page');
-    if (typeof window.gtag === 'function') window.gtag('event', method === 'call' ? 'click_call' : 'click_whatsapp', { location: where, page_path: location.pathname });
+    if (typeof window.gtag === 'function') window.gtag('event', 'contact_tap', { method: method, location: where });
     if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { method: method });
   }, true);
 
@@ -87,7 +87,7 @@
       location: v('flocation'), product: v('fproduct'), message: v('fmessage'),
       website: v('fwebsite')
     };
-    if (!lead.name || !lead.phone) { alert('Please fill in your name and phone number.'); return null; }
+    if (!lead.name || !lead.phone || !lead.location) { alert('Please fill in your name, phone number and location.'); return null; }
     if (lead.phone.replace(/\D/g, '').length < 10) { alert('Please enter a valid phone number (at least 10 digits).'); return null; }
     return lead;
   }
