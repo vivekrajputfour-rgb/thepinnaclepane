@@ -19,13 +19,55 @@
 
   // Mobile menu
   function toggleMenu() {
-    document.getElementById('hamburger').classList.toggle('open');
-    document.getElementById('mobileMenu').classList.toggle('open');
+    var menu = document.getElementById('mobileMenu');
+    var nav = document.getElementById('navbar');
+    if (nav) menu.style.setProperty('--mm-top', Math.max(0, Math.round(nav.getBoundingClientRect().bottom)) + 'px');
+    var open = menu.classList.toggle('open');
+    document.getElementById('hamburger').classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
   }
   function closeMobileMenu() {
     document.getElementById('hamburger').classList.remove('open');
     document.getElementById('mobileMenu').classList.remove('open');
+    document.body.classList.remove('menu-open');
   }
+  // Mobile menu: keep only one section open at a time
+  document.querySelectorAll('.mm-group').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) document.querySelectorAll('.mm-group').forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+
+  // Count Call and WhatsApp taps (Google Analytics + Meta Pixel)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href*="wa.me/"]');
+    if (!a) return;
+    var method = a.href.indexOf('tel:') === 0 ? 'call' : 'whatsapp';
+    var where = a.classList.contains('call-float') || a.classList.contains('whatsapp-float') ? 'floating_button'
+              : (a.closest('.mobile-menu') ? 'mobile_menu' : 'page');
+    if (typeof window.gtag === 'function') window.gtag('event', method === 'call' ? 'click_call' : 'click_whatsapp', { location: where, page_path: location.pathname });
+    if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { method: method });
+  }, true);
+
+  // Mobile swipe rows: thin progress bar under each row
+  document.querySelectorAll('.m-swipe').forEach(function (row) {
+    var bar = document.createElement('div');
+    bar.className = 'swipe-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    bar.innerHTML = '<span></span>';
+    row.insertAdjacentElement('afterend', bar);
+    var fill = bar.firstChild;
+    function update() {
+      var max = row.scrollWidth - row.clientWidth;
+      var shown = row.clientWidth / row.scrollWidth;
+      fill.style.width = Math.max(shown * 100, 12) + '%';
+      fill.style.transform = 'translateX(' + (max > 0 ? (row.scrollLeft / max) * ((1 / Math.max(shown, 0.12)) - 1) * 100 : 0) + '%)';
+      bar.classList.toggle('is-hidden', max <= 4);
+    }
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
 
   // Home product tabs (Windows / Doors)
   function switchTab(tabName, clickedEl) {
