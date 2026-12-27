@@ -2271,17 +2271,13 @@ body.menu-open .call-float, body.menu-open .whatsapp-float, body.menu-open .back
   background: rgba(26,21,8,0.6); backdrop-filter: blur(3px);
 }
 .htd-player.playing .htd-badge { display: none; }
-.htd-illus {
-  position: absolute; left: 10px; bottom: 10px; z-index: 3;
-  font-size: 10.5px; color: rgba(255,255,255,0.8); padding: 4px 9px; border-radius: 6px;
-  background: rgba(10,8,3,0.5); backdrop-filter: blur(2px);
-}
 .htd-end[hidden] { display: none; }
 .htd-end { position: absolute; inset: 0; z-index: 4; display: flex; align-items: flex-end;
   background: linear-gradient(180deg, rgba(10,8,3,0) 30%, rgba(10,8,3,0.82)); }
 .htd-end-inner { width: 100%; padding: 22px 20px 24px; text-align: center; }
 .htd-end-title { font-family: var(--font-display); font-size: 24px; color: var(--cream); margin-bottom: 14px; line-height: 1.25; }
+.htd-logo { display: block; width: 190px; height: auto; max-width: 70%; margin: 0 auto 16px; padding: 9px 14px; background: #fff; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
 .htd-end-actions { display: flex; flex-direction: column; gap: 10px; }
 .htd-end-actions .btn { width: 100%; justify-content: center; }
 .htd-replay { margin-top: 12px; background: none; border: 0; color: rgba(250,247,240,0.7); font-family: var(--font-body); font-size: 13px; cursor: pointer; }
-@media (max-width: 480px) { .htd-player { max-width: 320px; } .htd-end-title { font-size: 21px; } }
+@media (max-width: 480px) { .htd-player { max-width: 320px; } .htd-end-title { font-size: 21px; } .htd-logo { width: 160px; } }
