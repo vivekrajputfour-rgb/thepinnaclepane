@@ -179,6 +179,7 @@ permalink: /
       <div class="products-tabs">
         <div class="products-tab active" onclick="switchTab('windows', this)">🪟 Windows</div>
         <div class="products-tab" onclick="switchTab('doors', this)">🚪 Doors</div>
+        <div class="products-tab" onclick="switchTab('rooms', this)">🏡 By Room</div>
       </div>
 
       <!-- WINDOWS PANEL -->
@@ -353,6 +354,44 @@ permalink: /
         </div>
       </div>
 
+      <!-- ROOMS PANEL -->
+      <div class="product-panel" id="panel-rooms">
+        <div class="products-grid">
+          <a class="product-card room-card fade-in" href="{{ '/rooms/kitchen/' | relative_url }}">
+            <div class="product-img"><img src="{{ '/assets/gallery/sliding-window-kitchen.jpg' | relative_url }}" alt="uPVC windows for the kitchen" loading="lazy" /></div>
+            <div class="product-body">
+              <div class="product-name">Kitchen</div>
+              <div class="product-desc">Sliding windows that seal out smoke, dust and noise.</div>
+              <span class="room-card-link">See ideas →</span>
+            </div>
+          </a>
+          <a class="product-card room-card fade-in" href="{{ '/rooms/living-room/' | relative_url }}">
+            <div class="product-img"><img src="{{ '/assets/gallery/sliding-window-living.jpg' | relative_url }}" alt="uPVC windows for the living room" loading="lazy" /></div>
+            <div class="product-body">
+              <div class="product-name">Living Room</div>
+              <div class="product-desc">Big glass, slim frames and quiet evenings.</div>
+              <span class="room-card-link">See ideas →</span>
+            </div>
+          </a>
+          <a class="product-card room-card fade-in" href="{{ '/rooms/bedroom/' | relative_url }}">
+            <div class="product-img"><img src="{{ '/assets/gallery/sliding-window-bedroom-wood.jpg' | relative_url }}" alt="uPVC windows for the bedroom" loading="lazy" /></div>
+            <div class="product-body">
+              <div class="product-name">Bedroom</div>
+              <div class="product-desc">Wood finishes and acoustic glass for better sleep.</div>
+              <span class="room-card-link">See ideas →</span>
+            </div>
+          </a>
+          <a class="product-card room-card fade-in" href="{{ '/rooms/bathroom/' | relative_url }}">
+            <div class="product-img"><img src="{{ '/assets/gallery/awning-window-bathroom.jpg' | relative_url }}" alt="uPVC windows for the bathroom" loading="lazy" /></div>
+            <div class="product-body">
+              <div class="product-name">Bathroom</div>
+              <div class="product-desc">Ventilation with privacy glass that never rots.</div>
+              <span class="room-card-link">See ideas →</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
       <!-- ============================================================
            PRODUCT CATALOGUE / BROCHURE DOWNLOAD BAR
            HOW TO UPDATE: Replace the href link with your new Google Drive URL
@@ -389,6 +428,13 @@ permalink: /
         <p class="section-subtitle" style="margin-top:16px;color:rgba(250,247,240,0.6);margin:16px auto 0;">
           Supreme Griham's exclusive innovations — unavailable with any other brand in India.
         </p>
+      </div>
+      <!-- Phones: icon chips that open a short panel; desktop shows the full cards below -->
+      <div class="tech-chips" role="list">
+        <button type="button" class="tech-chip" data-tech="0"><span>🔬</span>DecoShield</button>
+        <button type="button" class="tech-chip" data-tech="1"><span>✨</span>Gold Line</button>
+        <button type="button" class="tech-chip" data-tech="2"><span>🔐</span>Smart Lock</button>
+        <button type="button" class="tech-chip" data-tech="3"><span>💧</span>Co-Extruded Gasket</button>
       </div>
       <div class="tech-grid m-swipe">
         <div class="tech-card fade-in">
@@ -618,7 +664,7 @@ permalink: /
   <section class="gallery section-pad" id="gallery">
     <div class="container">
       <div class="text-center fade-in">
-        <span class="section-label">Gallery</span>
+        <span class="section-label">Recent Work</span>
         <div class="ornament"><div class="ornament-diamond"></div></div>
         <h2 class="section-title">Supreme Griham<br/>In Every Space</h2>
         <p class="section-subtitle" style="margin-top:16px;">
@@ -627,147 +673,31 @@ permalink: /
       </div>
 
       <!-- Filter Tabs -->
+      {% assign recent = site.data.gallery | reverse %}
+      {% assign hasEx = false %}{% for g in recent %}{% if g.cat == 'exhibition' %}{% assign hasEx = true %}{% endif %}{% endfor %}
       <div class="gallery-filters">
         <button class="gallery-filter-btn active" onclick="filterGallery('all', this)">All</button>
         <button class="gallery-filter-btn" onclick="filterGallery('windows', this)">🪟 Windows</button>
         <button class="gallery-filter-btn" onclick="filterGallery('doors', this)">🚪 Doors</button>
+        {% if hasEx %}<button class="gallery-filter-btn" onclick="filterGallery('exhibition', this)">🏛 Exhibition</button>{% endif %}
       </div>
 
-      <!-- Masonry Gallery Grid -->
+      <!-- Gallery grid: newest photos first, straight from the browser editor (Gallery photos) -->
       <div class="gallery-grid m-swipe" id="galleryGrid">
-        <!-- ======================================================
-             GALLERY ITEMS  (your own photos, self-hosted in /assets/gallery/)
-             HOW TO UPDATE:
-             - Add new items by copying a .gallery-item block
-             - Change data-cat="windows" | "doors"
-             - Change src to assets/gallery/your-file.jpg
-             - Give each the next data-index number and good alt text
-             ====================================================== -->
-
-        <div class="gallery-item" data-cat="windows" data-index="0"
-             onclick="openGalleryLightbox(0)">
-          <img src="assets/gallery/awning-window-bathroom.jpg"
-               alt="Awning uPVC window — bathroom installation" loading="lazy" />
+        {% for g in recent limit: 18 %}
+        <div class="gallery-item" data-cat="{{ g.cat }}" data-index="{{ forloop.index0 }}" onclick="openGalleryLightbox({{ forloop.index0 }})">
+          <img src="{{ g.image | relative_url }}" alt="{{ g.alt | default: 'Supreme Griham uPVC windows and doors by The Pinnacle Pane' }}" loading="lazy" />
+          <span class="gallery-tag">{% case g.cat %}{% when 'exhibition' %}Exhibition{% when 'doors' %}Door{% else %}Window{% endcase %}</span>
           <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
         </div>
-
-        <div class="gallery-item" data-cat="windows" data-index="1"
-             onclick="openGalleryLightbox(1)">
-          <img src="assets/gallery/sliding-window-kitchen.jpg"
-               alt="Two-track sliding uPVC window — modern kitchen" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="doors" data-index="2"
-             onclick="openGalleryLightbox(2)">
-          <img src="assets/gallery/french-door-garden.jpg"
-               alt="uPVC French door opening to garden" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="windows" data-index="3"
-             onclick="openGalleryLightbox(3)">
-          <img src="assets/gallery/casement-bay-window.jpg"
-               alt="Casement bay windows with Georgian bars — living room" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="doors" data-index="4"
-             onclick="openGalleryLightbox(4)">
-          <img src="assets/gallery/bifold-door-patio.jpg"
-               alt="uPVC slide-and-fold (bifold) door — patio" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="windows" data-index="5"
-             onclick="openGalleryLightbox(5)">
-          <img src="assets/gallery/casement-window-classic.jpg"
-               alt="Casement uPVC window with top vents — classic interior" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="doors" data-index="6"
-             onclick="openGalleryLightbox(6)">
-          <img src="assets/gallery/french-door-living.jpg"
-               alt="uPVC French door — living room to garden" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="doors" data-index="7"
-             onclick="openGalleryLightbox(7)">
-          <img src="assets/gallery/sliding-door-night-view.jpg"
-               alt="Three-panel sliding door — night skyline view" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="doors" data-index="8"
-             onclick="openGalleryLightbox(8)">
-          <img src="assets/gallery/sliding-door-dining.jpg"
-               alt="Black-frame sliding door — dining room balcony" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="doors" data-index="9"
-             onclick="openGalleryLightbox(9)">
-          <img src="assets/gallery/sliding-door-living-wood.jpg"
-               alt="Wood-finish sliding door — living room balcony" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="windows" data-index="10"
-             onclick="openGalleryLightbox(10)">
-          <img src="assets/gallery/casement-window-garden.jpg"
-               alt="Casement uPVC window — garden view" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="windows" data-index="11"
-             onclick="openGalleryLightbox(11)">
-          <img src="assets/gallery/sliding-window-living.jpg"
-               alt="Two-track sliding window — living room" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="doors" data-index="12"
-             onclick="openGalleryLightbox(12)">
-          <img src="assets/gallery/sliding-doors-terrace.jpg"
-               alt="Twin black-frame sliding doors — terrace" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="windows" data-index="13"
-             onclick="openGalleryLightbox(13)">
-          <img src="assets/gallery/casement-window-living.jpg"
-               alt="Casement uPVC windows — living room, tree view" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="windows" data-index="14"
-             onclick="openGalleryLightbox(14)">
-          <img src="assets/gallery/sliding-window-bedroom-wood.jpg"
-               alt="Wood-finish sliding window — bedroom bay seat" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="doors" data-index="15"
-             onclick="openGalleryLightbox(15)">
-          <img src="assets/gallery/entrance-door-exterior.jpg"
-               alt="uPVC entrance door with transom — exterior" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
-
-        <div class="gallery-item" data-cat="doors" data-index="16"
-             onclick="openGalleryLightbox(16)">
-          <img src="assets/gallery/sliding-door-balcony-view.jpg"
-               alt="Large sliding door — balcony with skyline view" loading="lazy" />
-          <div class="gallery-item-overlay"><div class="gallery-zoom-icon">🔍</div></div>
-        </div>
+        {% endfor %}
       </div>
 
       <!-- Swipe hint — only visible on mobile -->
       <div class="swipe-hint">← Swipe to browse gallery →</div>
 
       <div class="gallery-load-wrap fade-in">
+        <a href="{{ '/gallery/' | relative_url }}" class="btn btn-outline gallery-all-btn">View Full Gallery →</a>
         <a href="#contact" class="btn btn-gold">Get a Free Quote</a>
       </div>
     </div>
@@ -948,6 +878,59 @@ permalink: /
       </div>
     </div>
   </section>
+
+  <!-- ============================================================
+       FAQ — short answers, tap to open (also marked up for Google)
+       ============================================================ -->
+  {% assign pr = site.data.site.pricing %}
+  <section class="home-faq section-pad-sm" id="faq">
+    <div class="container container-narrow">
+      <div class="text-center fade-in">
+        <span class="section-label">Quick Answers</span>
+        <h2 class="section-title">Questions we hear every day</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item fade-in">
+          <summary>How much do uPVC windows cost in Gurugram?</summary>
+          <p>Most homes fall between ₹{{ pr.retail_low }} and ₹{{ pr.retail_high }} per sq ft, including GST and installation. Your exact price depends on sizes, product type, glass and finish, and is confirmed in a written quote after a free site visit. <a href="{{ '/estimate/' | relative_url }}">Get a quick estimate →</a></p>
+        </details>
+        <details class="faq-item fade-in">
+          <summary>What warranty do I get?</summary>
+          <p>Supreme Griham profiles come with a {{ site.data.site.warranty_years }}-year profile warranty, backed by The Supreme Industries Limited. We also look after you after installation.</p>
+        </details>
+        <details class="faq-item fade-in">
+          <summary>Is the home visit and measurement really free?</summary>
+          <p>Yes. We visit, measure, suggest the right products and give you a written quote, with no charge and no commitment.</p>
+        </details>
+        <details class="faq-item fade-in">
+          <summary>Will uPVC windows keep out noise and dust?</summary>
+          <p>Yes. Multi-point sealing with acoustic glass cuts outside noise by up to 40dB and keeps Delhi NCR dust and pollution out far better than ordinary aluminium or wooden windows.</p>
+        </details>
+        <details class="faq-item fade-in">
+          <summary>Which areas do you serve?</summary>
+          <p>Gurugram, Delhi, Faridabad, Noida and the rest of Delhi NCR. <a href="{{ '/areas/gurugram/' | relative_url }}">See areas we serve →</a></p>
+        </details>
+        <details class="faq-item fade-in">
+          <summary>How do I look after uPVC windows?</summary>
+          <p>Just wipe the frames with a damp cloth. uPVC never needs painting or polishing, doesn't rot and doesn't attract termites.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type":"Question","name":"How much do uPVC windows cost in Gurugram?","acceptedAnswer":{"@type":"Answer","text":"Most homes fall between ₹{{ pr.retail_low }} and ₹{{ pr.retail_high }} per sq ft, including GST and installation. The exact price depends on sizes, product type, glass and finish, and is confirmed in a written quote after a free site visit."}},
+      {"@type":"Question","name":"What warranty do I get?","acceptedAnswer":{"@type":"Answer","text":"Supreme Griham profiles come with a {{ site.data.site.warranty_years }}-year profile warranty, backed by The Supreme Industries Limited."}},
+      {"@type":"Question","name":"Is the home visit and measurement really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. We visit, measure, suggest the right products and give you a written quote, with no charge and no commitment."}},
+      {"@type":"Question","name":"Will uPVC windows keep out noise and dust?","acceptedAnswer":{"@type":"Answer","text":"Yes. Multi-point sealing with acoustic glass cuts outside noise by up to 40dB and keeps dust and pollution out far better than ordinary aluminium or wooden windows."}},
+      {"@type":"Question","name":"Which areas do you serve?","acceptedAnswer":{"@type":"Answer","text":"Gurugram, Delhi, Faridabad, Noida and the rest of Delhi NCR."}},
+      {"@type":"Question","name":"How do I look after uPVC windows?","acceptedAnswer":{"@type":"Answer","text":"Wipe the frames with a damp cloth. uPVC never needs painting or polishing, doesn't rot and doesn't attract termites."}}
+    ]
+  }
+  </script>
 
   <!-- ============================================================
        CONTACT SECTION
