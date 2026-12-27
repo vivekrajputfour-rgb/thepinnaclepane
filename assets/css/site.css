@@ -2147,3 +2147,94 @@ body.menu-open .call-float, body.menu-open .whatsapp-float, body.menu-open .back
   .contact-grid > .fade-in:first-child .map-wrap { grid-column: 1 / -1; height: 200px; margin-top: 4px; }
   .contact-grid > .fade-in:first-child .map-wrap iframe { height: 200px; }
 }
+
+/* ============================================================
+   MOBILE EXPERIENCE — Update 3
+   Rooms tab, tech chips + sheet, recent work tags, FAQ,
+   compact footer, finishing touches
+   ============================================================ */
+.room-card { color: inherit; display: block; }
+.room-card-link { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--gold-dark); letter-spacing: .5px; }
+
+.tech-chips { display: none; }
+.tpp-sheet { position: fixed; inset: 0; z-index: 10050; pointer-events: none; }
+.tpp-sheet-backdrop { position: absolute; inset: 0; background: rgba(10,8,3,0.55); opacity: 0; transition: opacity .25s ease; }
+.tpp-sheet-panel {
+  position: absolute; left: 0; right: 0; bottom: 0; max-height: 82vh; overflow-y: auto;
+  background: #1A1508; color: var(--cream); border-radius: 22px 22px 0 0;
+  padding: 26px 22px calc(26px + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(201,168,76,0.4);
+  transform: translateY(100%); transition: transform .32s cubic-bezier(.2,.8,.2,1);
+}
+.tpp-sheet-panel::before { content: ''; position: absolute; top: 9px; left: 50%; width: 42px; height: 4px; margin-left: -21px; border-radius: 4px; background: rgba(232,201,122,0.4); }
+.tpp-sheet.open { pointer-events: auto; }
+.tpp-sheet.open .tpp-sheet-backdrop { opacity: 1; }
+.tpp-sheet.open .tpp-sheet-panel { transform: translateY(0); }
+.tpp-sheet-close { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(232,201,122,0.35); background: transparent; color: var(--gold-light); font-size: 14px; cursor: pointer; }
+.tpp-sheet-body .tech-icon { font-size: 30px; }
+.tpp-sheet-body .tech-name { font-family: var(--font-display); font-size: 26px; color: var(--gold-light); margin: 6px 0 10px; }
+.tpp-sheet-body .tech-desc { color: rgba(250,247,240,0.75); line-height: 1.7; font-size: 14.5px; }
+.tpp-sheet-body .tech-bullets { margin-top: 14px; padding-left: 0; }
+
+.gallery-item { position: relative; }
+.gallery-tag {
+  position: absolute; left: 10px; top: 10px; z-index: 2;
+  font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600;
+  padding: 5px 9px; border-radius: 999px; color: #fff; background: rgba(26,21,8,0.62); backdrop-filter: blur(3px);
+}
+.gallery-load-wrap { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+.home-faq { background: var(--cream); }
+.faq-list { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
+.faq-item { background: #fff; border: 1px solid var(--cream-mid); border-radius: 14px; padding: 0 20px; transition: border-color .2s ease; }
+.faq-item[open] { border-color: rgba(201,168,76,0.55); }
+.faq-item > summary {
+  list-style: none; cursor: pointer; padding: 18px 28px 18px 0; position: relative;
+  font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--text-dark);
+}
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item > summary::after { content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-family: var(--font-body); font-weight: 300; font-size: 24px; color: var(--gold-dark); transition: transform .25s ease; }
+.faq-item[open] > summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq-item p { margin: 0 0 18px; color: var(--text-mid); line-height: 1.7; font-size: 15px; }
+.faq-item a { color: var(--gold-dark); font-weight: 600; }
+
+/* Finishing touches: buttons and cards press in slightly on tap */
+.btn:active, .journey-card:active, .product-card:active, .qe-chip:active, .tech-chip:active { transform: scale(0.97); }
+
+@media (max-width: 768px) {
+  /* Technologies: chips on phones instead of long cards */
+  .tech-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 28px; }
+  .tech-chip {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px; text-align: left;
+    padding: 18px 16px; border-radius: 16px; cursor: pointer; font-family: var(--font-display);
+    font-size: 18px; font-weight: 600; color: var(--cream);
+    background: linear-gradient(160deg, rgba(201,168,76,0.16), rgba(201,168,76,0.04));
+    border: 1px solid rgba(201,168,76,0.35);
+  }
+  .tech-chip span { font-size: 24px; }
+  .tech-chip::after { content: 'Tap to see more →'; font-family: var(--font-body); font-size: 11px; letter-spacing: .5px; color: var(--gold-light); opacity: .8; font-weight: 400; }
+  .technologies .tech-grid, .technologies .swipe-progress { display: none !important; }
+
+  /* Products: tighter cards and a compact catalogue bar */
+  .products-tabs { display: flex; gap: 6px; }
+  .products-tab { flex: 1; padding: 11px 6px !important; font-size: 11px !important; letter-spacing: 1px !important; text-align: center; }
+  .product-card .product-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .brochure-bar { padding: 16px !important; gap: 12px !important; flex-direction: row !important; align-items: center; }
+  .brochure-bar .brochure-subtitle { display: none; }
+  .brochure-bar .brochure-title { font-size: 15px !important; }
+  .brochure-bar .brochure-icon { width: 40px !important; height: 40px !important; font-size: 18px !important; flex: 0 0 40px; }
+  .btn-brochure { padding: 10px 12px !important; font-size: 10px !important; white-space: nowrap; }
+  .products .swipe-hint { display: none !important; }
+
+  /* Footer: tap-to-open link groups */
+  .fcol-toggle { display: flex; justify-content: space-between; align-items: center; cursor: pointer; padding: 12px 0; margin: 0 !important; border-bottom: 1px solid rgba(201,168,76,0.18); }
+  .fcol-toggle::after { content: '+'; font-size: 20px; font-weight: 300; color: var(--gold); transition: transform .25s ease; }
+  .fcol-toggle.open::after { transform: rotate(45deg); }
+  .fcol-list { display: none !important; padding: 8px 0 6px; }
+  .fcol-toggle.open + .fcol-list { display: flex !important; }
+  .footer-top { gap: 18px !important; }
+  .home-faq .faq-item > summary { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpp-sheet-panel, .tpp-sheet-backdrop { transition: none; }
+}

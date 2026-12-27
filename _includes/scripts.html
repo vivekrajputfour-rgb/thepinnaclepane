@@ -49,6 +49,56 @@
     if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { method: method });
   }, true);
 
+  // Phones: technology chips open a bottom sheet with that card's details
+  (function () {
+    var chips = document.querySelectorAll('.tech-chip'); if (!chips.length) return;
+    var cards = document.querySelectorAll('.tech-grid .tech-card');
+    var sheet = document.createElement('div');
+    sheet.className = 'tpp-sheet'; sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true');
+    sheet.innerHTML = '<div class="tpp-sheet-backdrop"></div><div class="tpp-sheet-panel"><button type="button" class="tpp-sheet-close" aria-label="Close">✕</button><div class="tpp-sheet-body"></div></div>';
+    document.body.appendChild(sheet);
+    function close() { sheet.classList.remove('open'); document.body.classList.remove('menu-open'); }
+    sheet.querySelector('.tpp-sheet-backdrop').addEventListener('click', close);
+    sheet.querySelector('.tpp-sheet-close').addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var card = cards[+c.getAttribute('data-tech')]; if (!card) return;
+        sheet.querySelector('.tpp-sheet-body').innerHTML = card.innerHTML;
+        sheet.classList.add('open'); document.body.classList.add('menu-open');
+        if (typeof window.gtag === 'function') window.gtag('event', 'tech_chip_open', { tech: c.textContent.trim() });
+      });
+    });
+  })();
+
+  // Phones: footer link groups open on tap (Contact stays open)
+  document.querySelectorAll('.footer .footer-col-title').forEach(function (t) {
+    var list = t.nextElementSibling;
+    if (!list || !list.classList.contains('footer-links') || /contact/i.test(t.textContent)) return;
+    t.classList.add('fcol-toggle'); list.classList.add('fcol-list');
+    t.setAttribute('role', 'button'); t.setAttribute('tabindex', '0');
+    function flip() { t.classList.toggle('open'); }
+    t.addEventListener('click', flip);
+    t.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  });
+
+  // Numbers count up when they scroll into view (e.g. 80+, 20yr, 2hrs)
+  (function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var els = document.querySelectorAll('.why-stat-num, .hero-stat-num');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return; io.unobserve(en.target);
+        var el = en.target, m = el.textContent.match(/^(\D*)(\d+)(.*)$/); if (!m) return;
+        var end = +m[2], t0 = null;
+        function step(ts) { if (!t0) t0 = ts; var k = Math.min((ts - t0) / 1100, 1); k = 1 - Math.pow(1 - k, 3);
+          el.textContent = m[1] + Math.round(end * k) + m[3]; if (k < 1) requestAnimationFrame(step); }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: 0.6 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+
   // Mobile swipe rows: thin progress bar under each row
   document.querySelectorAll('.m-swipe').forEach(function (row) {
     var bar = document.createElement('div');
